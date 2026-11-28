@@ -88,6 +88,7 @@
 &lt;p&gt;&lt;strong&gt;ℹ️ INFO: Premium Features&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Some TezWatch features are considered premium and will in the future require a subscription. The freemium features indicated as TIER 0 will always be available for free to the Tezos ecosystem.&lt;/p&gt;
 &lt;/blockquote&gt;
+&lt;p&gt;When a missed-block or missed-attestation alert arrives, &lt;a href=&#34;/getting-started/baker-signal/&#34;&gt;open the baker’s signal on Tezos.Systems&lt;/a&gt; to review recent consensus results, DAL participation and the next scheduled baking rights.&lt;/p&gt;
 &lt;h3 id=&#34;example&#34;&gt;Example&lt;/h3&gt;
 &lt;p&gt;Here&amp;rsquo;s an example command to subscribe to notifications for a missed attestation or missed block for a specific baker:&lt;/p&gt;
 &lt;table&gt;

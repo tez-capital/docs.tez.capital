@@ -29,7 +29,7 @@
 <meta itemprop="name" content="FAQ">
 <meta itemprop="description" content="Frequently asked questions about Tezos baking with Tez Capital tools">
 
-<meta itemprop="wordCount" content="1278">
+<meta itemprop="wordCount" content="1364">
 <meta itemprop="keywords" content="" /><meta name="twitter:card" content="summary"/>
 <meta name="twitter:title" content="FAQ"/>
 <meta name="twitter:description" content="Frequently asked questions about Tezos baking with Tez Capital tools"/>
@@ -126,6 +126,8 @@
   <a href="/getting-started/ledger-vs-tezsign/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-getting-startedledger-vs-tezsign"><span class="">Ledger vs TezSign</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-getting-startedhardware-requirements-li">
   <a href="/getting-started/hardware-requirements/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-getting-startedhardware-requirements"><span class="">Hardware Requirements</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-getting-startedbaker-signal-li">
+  <a href="/getting-started/baker-signal/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-getting-startedbaker-signal"><span class="">Baker Signal on Tezos.Systems</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-getting-startedglossary-li">
   <a href="/getting-started/glossary/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-getting-startedglossary"><span class="">Glossary</span></a>
 </li>
@@ -201,6 +203,8 @@
   <a href="/tezbake/reference/cmd/tezbake_node/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_node"><span class="">tezbake_node</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_octez-signer-li">
   <a href="/tezbake/reference/cmd/tezbake_octez-signer/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_octez-signer"><span class="">tezbake_octez-signer</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_pack-li">
+  <a href="/tezbake/reference/cmd/tezbake_pack/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_pack"><span class="">tezbake_pack</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_pay-li">
   <a href="/tezbake/reference/cmd/tezbake_pay/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_pay"><span class="">tezbake_pay</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_peak-li">
@@ -227,6 +231,8 @@
   <a href="/tezbake/reference/cmd/tezbake_stop/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_stop"><span class="">tezbake_stop</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_tezsign-li">
   <a href="/tezbake/reference/cmd/tezbake_tezsign/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_tezsign"><span class="">tezbake_tezsign</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_unpack-li">
+  <a href="/tezbake/reference/cmd/tezbake_unpack/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_unpack"><span class="">tezbake_unpack</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_update-dal-profiles-li">
   <a href="/tezbake/reference/cmd/tezbake_update-dal-profiles/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_update-dal-profiles"><span class="">tezbake_update-dal-profiles</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_upgrade-li">
@@ -261,6 +267,8 @@
   <a href="/tezsign/tutorials/direct-backend/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezsigntutorialsdirect-backend"><span class="">Direct TezSign Backend</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezsigntutorialsautomatic-unlock-li">
   <a href="/tezsign/tutorials/automatic-unlock/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezsigntutorialsautomatic-unlock"><span class="">Automatic Unlock</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezsigntutorialstroubleshooting-li">
+  <a href="/tezsign/tutorials/troubleshooting/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezsigntutorialstroubleshooting"><span class="">Troubleshooting TezSign</span></a>
 </li>
   </ul>
 </li>
@@ -432,6 +440,7 @@
         <li><a href="#my-node-says-bootstrapping-for-hours--is-it-stuck">My node says &ldquo;bootstrapping&rdquo; for hours — is it stuck?</a></li>
         <li><a href="#can-i-use-my-ledger-for-baking-and-daily-transactions-at-the-same-time">Can I use my Ledger for baking and daily transactions at the same time?</a></li>
         <li><a href="#how-do-i-know-if-dal-is-working">How do I know if DAL is working?</a></li>
+        <li><a href="#when-can-i-take-my-baker-offline-for-maintenance">When can I take my baker offline for maintenance?</a></li>
         <li><a href="#what-happens-if-my-internet-goes-down">What happens if my internet goes down?</a></li>
         <li><a href="#do-i-need-to-do-anything-during-protocol-upgrades">Do I need to do anything during protocol upgrades?</a></li>
         <li><a href="#how-do-i-check-if-my-baker-is-actually-baking">How do I check if my baker is actually baking?</a></li>
@@ -538,9 +547,13 @@
 <p>Check DAL node status:</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>tezbake info
 </span></span></code></pre></div><p>Look for <code>dal-node</code> in the output — it should show as running. You can also check on <a href="https://tzkt.io">TzKT</a> by looking at your recent attestations; DAL attestations are indicated separately from regular attestations.</p>
+<p>To see how many eligible DAL slots your baker has attested this cycle, <a href="/getting-started/baker-signal/#check-attestation-and-dal">read the DAL card on Tezos.Systems</a>.</p>
 <blockquote>
 <p><strong>ℹ️ INFO:</strong> If DAL was not part of your original TezBake installation, re-run the setup to add it. See <a href="/tezbake/tutorials/baking-on-mainnet/">Baking on Mainnet</a>.</p>
 </blockquote>
+<hr>
+<h3 id="when-can-i-take-my-baker-offline-for-maintenance">When can I take my baker offline for maintenance?</h3>
+<p><a href="/getting-started/baker-signal/#plan-maintenance">Check your baker’s maintenance gap on Tezos.Systems</a>. Select an outage long enough for the work and node catch-up, then recheck the live schedule before stopping. The gap is between round-0 baking rights. Consensus attestations and DAL duties continue during that time.</p>
 <hr>
 <h3 id="what-happens-if-my-internet-goes-down">What happens if my internet goes down?</h3>
 <p>Your baker will miss blocks and attestations during the outage. This means <strong>missed rewards</strong>, but no slashing — Tezos does not slash for downtime.</p>
@@ -568,10 +581,11 @@
 </span></span></code></pre></div><p>This shows whether all services (node, baker, accuser, DAL node, TezSign/Ledger) are running.</p>
 <p>To verify your baker is actively participating:</p>
 <ol>
-<li>Find your baker address (tz1… or KT1…)</li>
+<li>Find your registered baker’s public address</li>
 <li>Look it up on <a href="https://tzkt.io">TzKT</a> or <a href="https://baking-bad.org">Baking Bad</a></li>
 <li>Check the <strong>Baking</strong> tab for recent blocks baked and attestations submitted</li>
 </ol>
+<p>For a single view of recent baking activity, consensus attestations and DAL, <a href="/getting-started/baker-signal/">open your baker’s signal on Tezos.Systems</a>.</p>
 <p>You should also set up <a href="/tezwatch/">TezWatch</a> monitoring so you receive instant alerts if your baker goes offline.</p>
 <hr>
 <h3 id="what-is-nonce-forfeiture-and-how-do-i-avoid-it">What is nonce forfeiture and how do I avoid it?</h3>

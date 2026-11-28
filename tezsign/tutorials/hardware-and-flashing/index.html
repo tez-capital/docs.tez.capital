@@ -19,20 +19,20 @@
 <link rel="icon" type="image/png" href="/favicons/android-192x192.png" sizes="192x192">
 
 <title>Hardware and Flashing | docs.tez.capital</title>
-<meta name="description" content="TezSign hardware choices, SD card recommendations, and image flashing notes">
+<meta name="description" content="TezSign hardware choices, SD card recommendations, and image flashing on macOS, Windows, Ubuntu, and Debian">
 <meta property="og:title" content="Hardware and Flashing" />
-<meta property="og:description" content="TezSign hardware choices, SD card recommendations, and image flashing notes" />
+<meta property="og:description" content="TezSign hardware choices, SD card recommendations, and image flashing on macOS, Windows, Ubuntu, and Debian" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="/tezsign/tutorials/hardware-and-flashing/" /><meta property="article:section" content="tezsign" />
 
 
 <meta itemprop="name" content="Hardware and Flashing">
-<meta itemprop="description" content="TezSign hardware choices, SD card recommendations, and image flashing notes">
+<meta itemprop="description" content="TezSign hardware choices, SD card recommendations, and image flashing on macOS, Windows, Ubuntu, and Debian">
 
-<meta itemprop="wordCount" content="395">
+<meta itemprop="wordCount" content="1099">
 <meta itemprop="keywords" content="" /><meta name="twitter:card" content="summary"/>
 <meta name="twitter:title" content="Hardware and Flashing"/>
-<meta name="twitter:description" content="TezSign hardware choices, SD card recommendations, and image flashing notes"/>
+<meta name="twitter:description" content="TezSign hardware choices, SD card recommendations, and image flashing on macOS, Windows, Ubuntu, and Debian"/>
 
 
 
@@ -126,6 +126,8 @@
   <a href="/getting-started/ledger-vs-tezsign/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-getting-startedledger-vs-tezsign"><span class="">Ledger vs TezSign</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-getting-startedhardware-requirements-li">
   <a href="/getting-started/hardware-requirements/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-getting-startedhardware-requirements"><span class="">Hardware Requirements</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-getting-startedbaker-signal-li">
+  <a href="/getting-started/baker-signal/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-getting-startedbaker-signal"><span class="">Baker Signal on Tezos.Systems</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-getting-startedglossary-li">
   <a href="/getting-started/glossary/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-getting-startedglossary"><span class="">Glossary</span></a>
 </li>
@@ -201,6 +203,8 @@
   <a href="/tezbake/reference/cmd/tezbake_node/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_node"><span class="">tezbake_node</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_octez-signer-li">
   <a href="/tezbake/reference/cmd/tezbake_octez-signer/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_octez-signer"><span class="">tezbake_octez-signer</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_pack-li">
+  <a href="/tezbake/reference/cmd/tezbake_pack/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_pack"><span class="">tezbake_pack</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_pay-li">
   <a href="/tezbake/reference/cmd/tezbake_pay/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_pay"><span class="">tezbake_pay</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_peak-li">
@@ -227,6 +231,8 @@
   <a href="/tezbake/reference/cmd/tezbake_stop/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_stop"><span class="">tezbake_stop</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_tezsign-li">
   <a href="/tezbake/reference/cmd/tezbake_tezsign/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_tezsign"><span class="">tezbake_tezsign</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_unpack-li">
+  <a href="/tezbake/reference/cmd/tezbake_unpack/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_unpack"><span class="">tezbake_unpack</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_update-dal-profiles-li">
   <a href="/tezbake/reference/cmd/tezbake_update-dal-profiles/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_update-dal-profiles"><span class="">tezbake_update-dal-profiles</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_upgrade-li">
@@ -261,6 +267,8 @@
   <a href="/tezsign/tutorials/direct-backend/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezsigntutorialsdirect-backend"><span class="">Direct TezSign Backend</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezsigntutorialsautomatic-unlock-li">
   <a href="/tezsign/tutorials/automatic-unlock/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezsigntutorialsautomatic-unlock"><span class="">Automatic Unlock</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezsigntutorialstroubleshooting-li">
+  <a href="/tezsign/tutorials/troubleshooting/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezsigntutorialstroubleshooting"><span class="">Troubleshooting TezSign</span></a>
 </li>
   </ul>
 </li>
@@ -430,7 +438,14 @@
     <li><a href="#general-supplies">General Supplies</a></li>
     <li><a href="#radxa-zero-3w">Radxa Zero 3W</a></li>
     <li><a href="#raspberry-pi-zero-2w">Raspberry Pi Zero 2W</a></li>
-    <li><a href="#flash-the-tezsign-image">Flash the TezSign Image</a></li>
+    <li><a href="#flash-the-tezsign-image">Flash the TezSign Image</a>
+      <ul>
+        <li><a href="#macos-or-windows-balena-etcher">macOS or Windows: Balena Etcher</a></li>
+        <li><a href="#ubuntu-or-debian-desktop-gnome-disks">Ubuntu or Debian Desktop: GNOME Disks</a></li>
+        <li><a href="#ubuntu-or-debian-terminal-no-desktop-required">Ubuntu or Debian Terminal: No Desktop Required</a></li>
+        <li><a href="#after-flashing">After Flashing</a></li>
+      </ul>
+    </li>
   </ul>
 </nav>
       </div>
@@ -541,8 +556,63 @@
 </ul>
 <h2 id="flash-the-tezsign-image">Flash the TezSign Image</h2>
 <p>Download the latest image for your device from <a href="https://github.com/tez-capital/tezsign/releases">TezSign Releases</a>.</p>
-<p>Extract the image after downloading it. The extracted image is usually around 1.5 GB to 2 GB.</p>
-<p>Use <a href="https://etcher.balena.io/">Balena Etcher</a> or another image flashing tool to flash the image to the microSD card.</p>
+<p>Choose the <code>.img.xz</code> asset for your board, such as <code>radxa-zero3.img.xz</code> for the Radxa Zero 3W or <code>rpi0-2w.img.xz</code> for the Raspberry Pi Zero 2W. Extract it to an <code>.img</code> file on your computer before flashing. On Ubuntu or Debian, you can use your archive manager or the terminal commands below.</p>
+<blockquote>
+<p><strong>Warning:</strong> Flashing erases the entire selected card, including any TezSign keys and signer state. Before reusing a working TezSign card, follow <a href="/tezsign/tutorials/back-up-and-restore-data/">Back Up and Restore TezSign Data</a> and verify your backup. Check the target card&rsquo;s size and device name carefully so you do not overwrite your computer&rsquo;s system disk or another drive.</p>
+</blockquote>
+<p>You do not need to format or partition the card first. Flashing writes the image and its partition layout to the whole card; copying the <code>.img</code> file onto a mounted card does not flash it.</p>
+<h3 id="macos-or-windows-balena-etcher">macOS or Windows: Balena Etcher</h3>
+<ol>
+<li>Install and open <a href="https://etcher.balena.io/">Balena Etcher</a>.</li>
+<li>Insert the microSD card and choose <strong>Flash from file</strong>, then select the extracted <code>.img</code> file.</li>
+<li>Choose <strong>Select target</strong> and select the microSD card.</li>
+<li>Click <strong>Flash!</strong> and wait for both writing and validation to finish successfully before removing the card.</li>
+</ol>
+<p>If the operating system offers to format or initialize the flashed card, cancel that prompt.</p>
+<h3 id="ubuntu-or-debian-desktop-gnome-disks">Ubuntu or Debian Desktop: GNOME Disks</h3>
+<p>Use <strong>Disks</strong> (GNOME Disks) if your computer has a graphical desktop. If it is not installed, open a terminal and run:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo apt update
+</span></span><span style="display:flex;"><span>sudo apt install gnome-disk-utility
+</span></span></code></pre></div><ol>
+<li>Insert the microSD card and open <strong>Disks</strong> from the application menu, or run <code>gnome-disks</code>.</li>
+<li>Select the microSD card in the left sidebar. Confirm its capacity and device name match the intended card.</li>
+<li>Open the drive menu in the window header and choose <strong>Restore Disk Image…</strong>.</li>
+<li>Select the extracted <code>.img</code> file, click <strong>Start Restoring…</strong>, and confirm the target. Enter your administrator password if asked.</li>
+<li>Wait for the operation to finish without errors, then use the eject or power-off button for the card before removing it.</li>
+</ol>
+<p>Use the drive-level <strong>Restore Disk Image…</strong> action, not a partition formatting action. See <a href="https://ubuntu.com/desktop/docs/en/latest/how-to/create-a-bootable-usb-stick/#using-disks">Ubuntu&rsquo;s GNOME Disks instructions</a> for an illustrated walkthrough of the same process.</p>
+<h3 id="ubuntu-or-debian-terminal-no-desktop-required">Ubuntu or Debian Terminal: No Desktop Required</h3>
+<p>This method also works on a machine without a graphical desktop, including over SSH with the card reader attached to that machine.</p>
+<ol>
+<li>
+<p>Extract the downloaded image if you have not already done so. Replace the example path with your downloaded <code>.img.xz</code> file. <code>--keep</code> preserves the compressed download.</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo apt update
+</span></span><span style="display:flex;"><span>sudo apt install xz-utils
+</span></span><span style="display:flex;"><span>xz --decompress --keep <span style="color:#4e9a06">&#34;/path/to/tezsign.img.xz&#34;</span>
+</span></span></code></pre></div><p>Continue only when extraction succeeds. The next steps use the resulting <code>.img</code> file, not the compressed <code>.img.xz</code> file.</p>
+</li>
+<li>
+<p>Run this command before inserting the card, then again after inserting it. Identify the newly appearing card by its size and model:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>lsblk -p -o NAME,SIZE,MODEL,TYPE,MOUNTPOINTS
+</span></span></code></pre></div><p>The target must be the <strong>whole card</strong>, such as <code>/dev/sdb</code> or <code>/dev/mmcblk0</code>, not a partition such as <code>/dev/sdb1</code> or <code>/dev/mmcblk0p1</code>. These are examples only; use the device name shown on your machine. Never select the disk containing your system&rsquo;s <code>/</code>, <code>/boot</code>, or swap.</p>
+</li>
+<li>
+<p>Unmount each mounted partition on the target card. For example, if a card partition appears as <code>/dev/sdX1</code> with a mount point:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo umount /dev/sdX1
+</span></span></code></pre></div><p>Replace that placeholder with the actual partition name, such as <code>/dev/mmcblk0p1</code> for a built-in reader. Repeat for every mounted partition on the card, then run <code>lsblk</code> again to confirm that none has a mount point. If a partition is busy, close any file manager or terminal using it and retry; do not flash while it is mounted.</p>
+</li>
+<li>
+<p>Replace both placeholders below: <code>if=</code> must point to your extracted image, and <code>of=</code> must point to the <strong>whole target card</strong>. Check them before running the command:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo dd <span style="color:#204a87;font-weight:bold">if</span><span style="color:#ce5c00;font-weight:bold">=</span><span style="color:#4e9a06">&#34;/path/to/tezsign.img&#34;</span> <span style="color:#000">of</span><span style="color:#ce5c00;font-weight:bold">=</span>/dev/sdX <span style="color:#000">bs</span><span style="color:#ce5c00;font-weight:bold">=</span>4M <span style="color:#000">status</span><span style="color:#ce5c00;font-weight:bold">=</span>progress <span style="color:#000">conv</span><span style="color:#ce5c00;font-weight:bold">=</span>fsync,nocreat
+</span></span></code></pre></div><p><code>status=progress</code> displays write progress. <code>conv=fsync</code> flushes the write before <code>dd</code> finishes, and <code>nocreat</code> prevents a mistyped, nonexistent target path from being created as a regular file. <code>dd</code> does not ask for confirmation or validate the image after writing.</p>
+</li>
+<li>
+<p>Wait until <code>dd</code> returns to the prompt without errors, then run:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sync
+</span></span></code></pre></div><p>Wait for <code>sync</code> to finish. If the desktop has mounted any card partitions again, unmount them before removing the card. If writing reported an error, do not use the card as a completed flash.</p>
+</li>
+</ol>
+<h3 id="after-flashing">After Flashing</h3>
 <p>On Linux, a current TezSign card has three partitions:</p>
 <ul>
 <li><code>app</code></li>
@@ -550,6 +620,7 @@
 <li><code>data</code></li>
 </ul>
 <p>The <code>data</code> partition contains the <code>tezsign</code> folder used for backup, restore, and migration. macOS does not mount the <code>data</code> partition correctly, so use Linux for TezSign data backup and restore work.</p>
+<p>Legacy cards may instead have four partitions, such as <code>RPICFG</code>, <code>armbi_root</code>, <code>app</code>, and <code>data</code>. These need a fresh image plus a <code>data/tezsign</code> restore to migrate to the current layout. Check <a href="/tezsign/tutorials/updating/#check-image-compatibility">Updating TezSign</a> using the actual card layout rather than its image date.</p>
 <p>See <a href="/tezsign/tutorials/back-up-and-restore-data/">Back Up and Restore TezSign Data</a> before updating, reflashing, or migrating a TezSign card.</p>
 <p>For same-image spare cards, you can also clone a working SD card. A dual-slot reader or two USB SD-card readers makes this easiest. Cloning is a backup method, not a way to move onto a newer TezSign image generation.</p>
 <hr>

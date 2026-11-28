@@ -96,12 +96,32 @@
 &lt;p&gt;Keep full-card images secure. They contain the TezSign &lt;code&gt;data&lt;/code&gt; partition and therefore the encrypted signer keys.&lt;/p&gt;
 &lt;h2 id=&#34;copy-the-datatezsign-folder&#34;&gt;Copy the &lt;code&gt;data/tezsign&lt;/code&gt; Folder&lt;/h2&gt;
 &lt;p&gt;Use this when you are moving keys and signer state to a freshly flashed TezSign card, especially when migrating to a newer TezSign image generation or hardware architecture.&lt;/p&gt;
-&lt;p&gt;A current TezSign image has three partitions. On Linux, you should see partitions labeled &lt;code&gt;app&lt;/code&gt;, &lt;code&gt;boot&lt;/code&gt;, and &lt;code&gt;data&lt;/code&gt;. The one you need is &lt;code&gt;data&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;A current TezSign image has three partitions: &lt;code&gt;boot&lt;/code&gt;, &lt;code&gt;app&lt;/code&gt;, and &lt;code&gt;data&lt;/code&gt;. Legacy cards may have four, such as &lt;code&gt;RPICFG&lt;/code&gt;, &lt;code&gt;armbi_root&lt;/code&gt;, &lt;code&gt;app&lt;/code&gt;, and &lt;code&gt;data&lt;/code&gt;. In both cases, copy from the partition labeled &lt;code&gt;data&lt;/code&gt;; its partition number can differ. See &lt;a href=&#34;/tezsign/tutorials/updating/#check-image-compatibility&#34;&gt;Check Image Compatibility&lt;/a&gt; before choosing an update method.&lt;/p&gt;
 &lt;p&gt;Inside the &lt;code&gt;data&lt;/code&gt; partition is a folder named &lt;code&gt;tezsign&lt;/code&gt;:&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;data/
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  tezsign/
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Copy the entire &lt;code&gt;tezsign&lt;/code&gt; folder as one unit. Do not copy only individual files inside it.&lt;/p&gt;
+&lt;h3 id=&#34;key-files-and-signing-state&#34;&gt;Key Files and Signing State&lt;/h3&gt;
+&lt;p&gt;A typical backup contains:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezsign/
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  keystore/
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    master.json
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    seed.bin
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    keys/
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      consensus/
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        meta.json
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        encrypted.bin
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        level2.bin       # signing state, when present
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      companion/
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        meta.json
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        encrypted.bin
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        level2.bin       # signing state, when present
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  gadget.log             # may be present; not a key backup
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Your device may use different key aliases. &lt;code&gt;master.json&lt;/code&gt; and &lt;code&gt;seed.bin&lt;/code&gt; alone are not a complete backup of the enrolled keys: preserve each alias&amp;rsquo;s &lt;code&gt;meta.json&lt;/code&gt; and &lt;code&gt;encrypted.bin&lt;/code&gt; too. If those key files are missing and the original card is intact, copy the entire &lt;code&gt;tezsign&lt;/code&gt; folder from it instead of assembling individual files or generating replacement keys.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;A missing &lt;code&gt;level2.bin&lt;/code&gt; is a different case.&lt;/strong&gt; It holds per-key high-watermark (HWM) state, not the signing key. A backup taken before the keys were first unlocked or used may legitimately lack it. TezSign recreates missing state on unlock and advances it as the key signs. Its absence alone does not make the key backup unusable or require manual HWM recovery.&lt;/p&gt;
+&lt;p&gt;Copy &lt;code&gt;level2.bin&lt;/code&gt; when it exists as part of the whole folder. Recreating it does not recover the previous signing history, and a copied file is only current as of the backup. For a normal migration, keep the original signer offline and use only one active baker with these keys. If you want to set an explicit starting level during recovery, follow &lt;a href=&#34;/tezsign/tutorials/high-watermark-recovery/&#34;&gt;High-Watermark Recovery&lt;/a&gt;. This is an optional extra precaution, not a prerequisite for every restore.&lt;/p&gt;
 &lt;h2 id=&#34;before-you-begin&#34;&gt;Before You Begin&lt;/h2&gt;
+&lt;p&gt;If this is your active mainnet signer, &lt;a href=&#34;/getting-started/baker-signal/#plan-maintenance&#34;&gt;check for a maintenance gap on Tezos.Systems&lt;/a&gt; before removing its card. Include time to copy the data and bring signing back online.&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;Stop baking with this TezSign device before removing its SD card.&lt;/li&gt;
 &lt;li&gt;Disconnect the TezSign device from the baker machine.&lt;/li&gt;
@@ -119,7 +139,7 @@
 &lt;/blockquote&gt;
 &lt;h2 id=&#34;find-the-data-partition&#34;&gt;Find the &lt;code&gt;data&lt;/code&gt; Partition&lt;/h2&gt;
 &lt;p&gt;Insert the TezSign microSD card into the Linux computer.&lt;/p&gt;
-&lt;p&gt;In a graphical file manager, the card may appear as several volumes. Look for the volume named &lt;code&gt;data&lt;/code&gt;. Ignore the &lt;code&gt;app&lt;/code&gt; and &lt;code&gt;boot&lt;/code&gt; partitions for this procedure.&lt;/p&gt;
+&lt;p&gt;In a graphical file manager, the card may appear as several volumes. Look for the volume named &lt;code&gt;data&lt;/code&gt; on the intended SD card. Ignore the other partitions for this procedure.&lt;/p&gt;
 &lt;p&gt;From the command line, you can identify the partition labels with:&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;lsblk -o NAME,LABEL,FSTYPE,SIZE,MOUNTPOINTS
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Find the row with &lt;code&gt;LABEL&lt;/code&gt; set to &lt;code&gt;data&lt;/code&gt;. If your desktop auto-mounted it, the mount point may look like &lt;code&gt;/media/$USER/data&lt;/code&gt; or &lt;code&gt;/run/media/$USER/data&lt;/code&gt;.&lt;/p&gt;
@@ -131,27 +151,38 @@
 &lt;li&gt;Copy the whole &lt;code&gt;tezsign&lt;/code&gt; folder to your backup location, or directly onto the &lt;code&gt;data&lt;/code&gt; partition of another freshly flashed TezSign SD card.&lt;/li&gt;
 &lt;li&gt;Safely eject or unmount the SD card before removing it.&lt;/li&gt;
 &lt;/ol&gt;
+&lt;p&gt;If the file manager reports permission errors or skips files, use the command-line method below. Do not treat a partially copied folder as a complete backup.&lt;/p&gt;
 &lt;p&gt;If you are using the baker host as the backup computer, treat any copied folder on that host as temporary. Once you have restored it to backup TezSign-flashed SD card(s), delete the temporary copy from the baker.&lt;/p&gt;
 &lt;h2 id=&#34;back-up-the-tezsign-folder-without-a-gui&#34;&gt;Back Up the &lt;code&gt;tezsign&lt;/code&gt; Folder without a GUI&lt;/h2&gt;
 &lt;p&gt;Use this method on a headless Linux host over SSH or on a server without a graphical file manager.&lt;/p&gt;
 &lt;p&gt;Insert the TezSign SD card and identify the &lt;code&gt;data&lt;/code&gt; partition:&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;lsblk -o NAME,LABEL,FSTYPE,SIZE,MOUNTPOINTS
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Create a mount point and mount the &lt;code&gt;data&lt;/code&gt; partition. Replace &lt;code&gt;/dev/sdX3&lt;/code&gt; with the actual partition device shown by &lt;code&gt;lsblk&lt;/code&gt;:&lt;/p&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Create a mount point and mount the &lt;code&gt;data&lt;/code&gt; partition read-only for backup. Replace &lt;code&gt;/dev/sdX3&lt;/code&gt; with the actual partition device labeled &lt;code&gt;data&lt;/code&gt; in &lt;code&gt;lsblk&lt;/code&gt;; on a legacy four-partition card it may be &lt;code&gt;/dev/sdX4&lt;/code&gt;. If the desktop already mounted it, skip the mount commands and replace &lt;code&gt;/mnt/tezsign-data&lt;/code&gt; in the commands below with its existing mount point.&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo mkdir -p /mnt/tezsign-data
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo mount /dev/sdX3 /mnt/tezsign-data
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo mount -o ro /dev/sdX3 /mnt/tezsign-data
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Create a temporary backup directory and copy the folder:&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;mkdir -p &lt;span style=&#34;color:#4e9a06&#34;&gt;&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#000&#34;&gt;$HOME&lt;/span&gt;&lt;span style=&#34;color:#4e9a06&#34;&gt;/tezsign-backups&amp;#34;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo rsync -aHAX --info&lt;span style=&#34;color:#ce5c00;font-weight:bold&#34;&gt;=&lt;/span&gt;progress2 /mnt/tezsign-data/tezsign/ &lt;span style=&#34;color:#4e9a06&#34;&gt;&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#000&#34;&gt;$HOME&lt;/span&gt;&lt;span style=&#34;color:#4e9a06&#34;&gt;/tezsign-backups/tezsign/&amp;#34;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sync
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;For a portable archive, especially if you are storing the backup on a non-Linux filesystem, use this instead of the &lt;code&gt;rsync&lt;/code&gt; copy:&lt;/p&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Verify the copied backup with a checksum comparison before flashing or reusing the source card:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo rsync -aHAXnci --delete /mnt/tezsign-data/tezsign/ &lt;span style=&#34;color:#4e9a06&#34;&gt;&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#000&#34;&gt;$HOME&lt;/span&gt;&lt;span style=&#34;color:#4e9a06&#34;&gt;/tezsign-backups/tezsign/&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;This is a dry run (&lt;code&gt;-n&lt;/code&gt;); it does not change either copy. A successful comparison produces no output and exits without errors. Investigate any differences before proceeding.&lt;/p&gt;
+&lt;p&gt;To check which files were copied without displaying their contents:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo find &lt;span style=&#34;color:#4e9a06&#34;&gt;&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#000&#34;&gt;$HOME&lt;/span&gt;&lt;span style=&#34;color:#4e9a06&#34;&gt;/tezsign-backups/tezsign/keystore&amp;#34;&lt;/span&gt; -maxdepth &lt;span style=&#34;color:#0000cf;font-weight:bold&#34;&gt;3&lt;/span&gt; -type f -printf &lt;span style=&#34;color:#4e9a06&#34;&gt;&amp;#39;%P\n&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Check that all expected key aliases have &lt;code&gt;meta.json&lt;/code&gt; and &lt;code&gt;encrypted.bin&lt;/code&gt;. Do not reject an otherwise complete backup solely because &lt;code&gt;level2.bin&lt;/code&gt; is absent; see &lt;a href=&#34;#key-files-and-signing-state&#34;&gt;Key Files and Signing State&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;For a portable archive, especially if you are storing the backup on a non-Linux filesystem, use this instead of the &lt;code&gt;rsync&lt;/code&gt; copy:&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;mkdir -p &lt;span style=&#34;color:#4e9a06&#34;&gt;&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#000&#34;&gt;$HOME&lt;/span&gt;&lt;span style=&#34;color:#4e9a06&#34;&gt;/tezsign-backups&amp;#34;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo tar -C /mnt/tezsign-data -czf &lt;span style=&#34;color:#4e9a06&#34;&gt;&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#000&#34;&gt;$HOME&lt;/span&gt;&lt;span style=&#34;color:#4e9a06&#34;&gt;/tezsign-backups/tezsign-&lt;/span&gt;&lt;span style=&#34;color:#204a87;font-weight:bold&#34;&gt;$(&lt;/span&gt;date +%Y%m%d&lt;span style=&#34;color:#204a87;font-weight:bold&#34;&gt;)&lt;/span&gt;&lt;span style=&#34;color:#4e9a06&#34;&gt;.tar.gz&amp;#34;&lt;/span&gt; tezsign
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sync
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Unmount the card before removing it:&lt;/p&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Compare the archive against the source folder before unmounting it. Use the actual archive filename you created:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo tar -C /mnt/tezsign-data --compare --gzip --file &lt;span style=&#34;color:#4e9a06&#34;&gt;&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#000&#34;&gt;$HOME&lt;/span&gt;&lt;span style=&#34;color:#4e9a06&#34;&gt;/tezsign-backups/tezsign-YYYYMMDD.tar.gz&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Proceed only if the comparison exits successfully without reporting differences.&lt;/p&gt;
+&lt;p&gt;Unmount the card before removing it:&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo umount /mnt/tezsign-data
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;If you are using the baker host as the temporary backup location, delete this folder or archive from the baker after restoring it to your backup card(s).&lt;/p&gt;
 &lt;h2 id=&#34;restore-to-a-newly-flashed-card&#34;&gt;Restore to a Newly Flashed Card&lt;/h2&gt;
 &lt;p&gt;Flash the new TezSign image to a fresh SD card first. Then insert that card into the Linux computer and open or mount its &lt;code&gt;data&lt;/code&gt; partition.&lt;/p&gt;
+&lt;p&gt;An unused &lt;code&gt;data&lt;/code&gt; partition may contain only &lt;code&gt;lost+found&lt;/code&gt;; that is expected. Restore the folder at its root to produce &lt;code&gt;data/tezsign/keystore&lt;/code&gt;, not &lt;code&gt;data/tezsign/tezsign/keystore&lt;/code&gt;. You do not need to initialize a new master store or create new keys to restore existing ones.&lt;/p&gt;
 &lt;p&gt;If you are using a GUI, open the new card&amp;rsquo;s &lt;code&gt;data&lt;/code&gt; partition and copy the backed-up &lt;code&gt;tezsign&lt;/code&gt; folder into it.&lt;/p&gt;
 &lt;p&gt;If you are using the command line, mount the new card&amp;rsquo;s &lt;code&gt;data&lt;/code&gt; partition first. Replace &lt;code&gt;/dev/sdX3&lt;/code&gt; with the actual new-card &lt;code&gt;data&lt;/code&gt; partition shown by &lt;code&gt;lsblk&lt;/code&gt;:&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo mkdir -p /mnt/tezsign-data
@@ -159,36 +190,42 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;If you backed up the folder directly, restore it:&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo rsync -aHAX --delete &lt;span style=&#34;color:#4e9a06&#34;&gt;&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#000&#34;&gt;$HOME&lt;/span&gt;&lt;span style=&#34;color:#4e9a06&#34;&gt;/tezsign-backups/tezsign/&amp;#34;&lt;/span&gt; /mnt/tezsign-data/tezsign/
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sync
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;If you backed up a &lt;code&gt;.tar.gz&lt;/code&gt; archive:&lt;/p&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Verify the restored copy while the card is still mounted:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo rsync -aHAXnci --delete &lt;span style=&#34;color:#4e9a06&#34;&gt;&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#000&#34;&gt;$HOME&lt;/span&gt;&lt;span style=&#34;color:#4e9a06&#34;&gt;/tezsign-backups/tezsign/&amp;#34;&lt;/span&gt; /mnt/tezsign-data/tezsign/
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;The comparison must exit successfully without differences. These filesystem checks can be completed without booting the spare or connecting it to a baker.&lt;/p&gt;
+&lt;p&gt;If you backed up a &lt;code&gt;.tar.gz&lt;/code&gt; archive:&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo rm -rf /mnt/tezsign-data/tezsign
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo tar -C /mnt/tezsign-data -xzf &lt;span style=&#34;color:#4e9a06&#34;&gt;&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#000&#34;&gt;$HOME&lt;/span&gt;&lt;span style=&#34;color:#4e9a06&#34;&gt;/tezsign-backups/tezsign-YYYYMMDD.tar.gz&amp;#34;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sync
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Replace &lt;code&gt;tezsign-YYYYMMDD.tar.gz&lt;/code&gt; with your actual backup file name.&lt;/p&gt;
+&lt;p&gt;For an archive restore, compare it with the mounted destination before proceeding:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo tar -C /mnt/tezsign-data --compare --gzip --file &lt;span style=&#34;color:#4e9a06&#34;&gt;&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#000&#34;&gt;$HOME&lt;/span&gt;&lt;span style=&#34;color:#4e9a06&#34;&gt;/tezsign-backups/tezsign-YYYYMMDD.tar.gz&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Proceed only if the comparison exits successfully without differences.&lt;/p&gt;
 &lt;p&gt;When the restore is complete, safely eject or unmount the SD card before removing it:&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo umount /mnt/tezsign-data
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Repeat this restore for each backup card you want ready.&lt;/p&gt;
 &lt;h2 id=&#34;verify-after-restore&#34;&gt;Verify After Restore&lt;/h2&gt;
 &lt;ol&gt;
-&lt;li&gt;Insert the restored SD card into the TezSign device.&lt;/li&gt;
-&lt;li&gt;Make sure the original TezSign device or original SD card is not also connected.&lt;/li&gt;
-&lt;li&gt;Connect the restored device to the baker machine.&lt;/li&gt;
-&lt;li&gt;Check that TezBake sees the device:&lt;/li&gt;
+&lt;li&gt;Stop the baker and signer services on the test/restore host with &lt;code&gt;tezbake stop&lt;/code&gt; and confirm they are stopped with &lt;code&gt;tezbake info&lt;/code&gt;. Keep other bakers using these keys stopped too.&lt;/li&gt;
+&lt;li&gt;Disconnect the original signer and keep its card offline. Do not have an automatic-unlock service running during this controlled check.&lt;/li&gt;
+&lt;li&gt;Insert the restored card into the TezSign device and connect it to the test/restore host.&lt;/li&gt;
+&lt;li&gt;Check the image and key identities:&lt;/li&gt;
 &lt;/ol&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign status
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Unlock the restored keys:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign version
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign status
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Confirm the expected aliases and public addresses, then unlock the restored keys with the existing password:&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign unlock
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Then verify the baker and DAL status:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake info
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign status --full
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Both signing keys should show &lt;code&gt;UNLOCKED&lt;/code&gt;. HWM counters are meaningful after unlock; zeros in a locked-key status report do not establish that the stored state was lost. A restored backup without HWM state can show zeros after unlock until it signs or you choose to set a level.&lt;/p&gt;
+&lt;p&gt;If you want to set a level manually, do it now using &lt;a href=&#34;/tezsign/tutorials/high-watermark-recovery/&#34;&gt;High-Watermark Recovery&lt;/a&gt;, while baking remains stopped.&lt;/p&gt;
+&lt;p&gt;For a spare-card test only, disconnect and store the spare offline after verification. For an actual switch, start the baker with only the restored signer connected:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake start
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake info --signer
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake info
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake info --dal
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;optional-set-high-watermark-levels&#34;&gt;Optional: Set High-Watermark Levels&lt;/h2&gt;
-&lt;p&gt;For extra safety during failover, recovery, or migration, you can set the TezSign high-watermark level before the restored card signs again.&lt;/p&gt;
-&lt;p&gt;Use the current chain level, or the current level plus a small safety margin such as &lt;code&gt;+10&lt;/code&gt; during failover:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign advanced set-level consensus &amp;lt;level&amp;gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign advanced set-level companion &amp;lt;level&amp;gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Run the command for each TezSign key alias that signs for the baker. The common aliases are &lt;code&gt;consensus&lt;/code&gt; and &lt;code&gt;companion&lt;/code&gt;; if you used different TezSign device aliases, replace them. These are the TezSign device key aliases, not necessarily the local Octez aliases loaded by the baker.&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;⚠️ WARNING:&lt;/strong&gt; Do not lower a high-watermark level casually. Only change it when you are intentionally preparing a restored, migrated, or backup TezSign card to resume baking safely.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Check for successful signing in the signer/baker logs and resumed attestations. Detection and unlock alone do not prove that baking has resumed. Once either card signs again, the other card&amp;rsquo;s saved HWM may be older; never run both copies together.&lt;/p&gt;
+&lt;h2 id=&#34;optional-set-high-watermark-levels&#34;&gt;Optional: Set High-Watermark Levels&lt;/h2&gt;
+&lt;p&gt;Manual HWM setting is optional for an ordinary restore. Use the ordered &lt;a href=&#34;/tezsign/tutorials/high-watermark-recovery/&#34;&gt;High-Watermark Recovery&lt;/a&gt; procedure when you choose this extra precaution. It covers stopping signing, unlocking, obtaining a fresh chain level, selecting a level above the existing counters, and verifying the result before restart.&lt;/p&gt;
 &lt;h2 id=&#34;safety-notes&#34;&gt;Safety Notes&lt;/h2&gt;
 &lt;ul&gt;
 &lt;li&gt;Treat the backup as sensitive signing material, even though the TezSign keys are protected by your master password.&lt;/li&gt;
@@ -230,31 +267,75 @@
 &lt;p&gt;The &lt;code&gt;tezsign_updater&lt;/code&gt; is currently experimental. Before updating or reflashing, &lt;strong&gt;back up the &lt;code&gt;data/tezsign&lt;/code&gt; folder&lt;/strong&gt; with &lt;a href=&#34;/tezsign/tutorials/back-up-and-restore-data/&#34;&gt;Back Up and Restore TezSign Data&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;macOS does not mount the TezSign &lt;code&gt;data&lt;/code&gt; partition correctly. Use Linux to make this backup.&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;ℹ️ INFO: Image Compatibility&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;This update process &lt;strong&gt;only works if you are using an image from 21.11.2025 or newer&lt;/strong&gt;.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;If you are using an older image:&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;If you are recovering from a failure after a signer upgrade, first check &lt;a href=&#34;/tezsign/tutorials/troubleshooting/#host-and-gadget-compatibility&#34;&gt;Host and Gadget Compatibility&lt;/a&gt;. The host executable and SD-card image are separate components; &lt;code&gt;tezbake tezsign version&lt;/code&gt; reports the gadget image. Update an incompatible older gadget before installing a newer host.&lt;/p&gt;
+&lt;p&gt;Before taking an active mainnet signer offline, &lt;a href=&#34;/getting-started/baker-signal/#plan-maintenance&#34;&gt;check your baker’s maintenance gap on Tezos.Systems&lt;/a&gt;. Include time to reconnect and unlock the signer.&lt;/p&gt;
+&lt;h3 id=&#34;check-image-compatibility&#34;&gt;Check Image Compatibility&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Check the SD card&amp;rsquo;s partition layout before choosing an update method. The image date alone does not establish updater compatibility.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;After stopping baking, powering off TezSign, and inserting its SD card into a Linux computer, inspect the card with:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;lsblk -o NAME,TYPE,SIZE,MODEL,LABEL,FSTYPE,MOUNTPOINTS
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Identify the whole SD card by its size and partitions. A whole disk is named something like &lt;code&gt;/dev/sdc&lt;/code&gt; or &lt;code&gt;/dev/mmcblk0&lt;/code&gt;; &lt;code&gt;/dev/sdc1&lt;/code&gt; and &lt;code&gt;/dev/mmcblk0p1&lt;/code&gt; are individual partitions.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Card layout&lt;/th&gt;
+&lt;th&gt;Update method&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Three partitions: &lt;code&gt;boot&lt;/code&gt;, &lt;code&gt;app&lt;/code&gt;, &lt;code&gt;data&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Candidate for the current updater. It must also pass the file and image-compatibility checks described below.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Four partitions, such as &lt;code&gt;RPICFG&lt;/code&gt;, &lt;code&gt;armbi_root&lt;/code&gt;, &lt;code&gt;app&lt;/code&gt;, &lt;code&gt;data&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Legacy layout rejected by the current updater&amp;rsquo;s automatic detection. Use &lt;a href=&#34;#migrate-a-legacy-card&#34;&gt;Migrate a Legacy Card&lt;/a&gt;.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Missing labels, unexpected partitions, or unreadable filesystems&lt;/td&gt;
+&lt;td&gt;Confirm that you selected the correct card and diagnose the problem before writing to it. See &lt;a href=&#34;#troubleshooting&#34;&gt;Troubleshooting&lt;/a&gt;.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The current updater&amp;rsquo;s detection requires exactly three non-empty partitions, an &lt;code&gt;app&lt;/code&gt; filesystem containing &lt;code&gt;/tezsign&lt;/code&gt;, and a &lt;code&gt;data&lt;/code&gt; filesystem. Automatic image download also needs a supported &lt;code&gt;/.image-flavour&lt;/code&gt; value in &lt;code&gt;app&lt;/code&gt;. Before copying, the updater checks that the source image and destination have matching boot/app partition sizes and rootfs layout. &lt;strong&gt;Three partitions alone do not guarantee a successful update.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;For example, this is a legacy card, even if its reported version is January 18, 2026:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sdc      7.4G
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;├─sdc1   128M RPICFG     vfat
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;├─sdc2   1.1G armbi_root ext4
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;├─sdc3    64M app        ext4
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;└─sdc4   128M data       ext4
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;ℹ️ INFO: Layout History&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;The three-partition image design was merged on April 19, 2026 in &lt;a href=&#34;https://github.com/tez-capital/tezsign/pull/29&#34;&gt;TezSign PR #29&lt;/a&gt;. The first published release containing that design is &lt;a href=&#34;https://github.com/tez-capital/tezsign/releases/tag/release-202604282229&#34;&gt;release-202604282229 (April 28, 2026)&lt;/a&gt;. Use the actual card layout and updater checks to choose the update method.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3 id=&#34;migrate-a-legacy-card&#34;&gt;Migrate a Legacy Card&lt;/h3&gt;
+&lt;p&gt;The current updater does not convert a legacy four-partition card to the new three-partition image layout.&lt;/p&gt;
 &lt;ol&gt;
-&lt;li&gt;Back up the whole &lt;code&gt;tezsign&lt;/code&gt; folder from the &lt;code&gt;data&lt;/code&gt; partition.&lt;/li&gt;
-&lt;li&gt;Re-flash the SD card with the latest full image.&lt;/li&gt;
-&lt;li&gt;Copy the backed-up &lt;code&gt;tezsign&lt;/code&gt; folder into the &lt;code&gt;data&lt;/code&gt; partition on the new card. This is required due to a one-time layout change.&lt;/li&gt;
+&lt;li&gt;Stop baking with this signer, disconnect it, and power it off before removing the SD card.&lt;/li&gt;
+&lt;li&gt;On Linux, &lt;a href=&#34;/tezsign/tutorials/back-up-and-restore-data/&#34;&gt;back up the entire &lt;code&gt;tezsign&lt;/code&gt; folder from the &lt;code&gt;data&lt;/code&gt; partition&lt;/a&gt;. Verify the backup before flashing anything. On the legacy card shown above, &lt;code&gt;data&lt;/code&gt; is &lt;code&gt;/dev/sdc4&lt;/code&gt;, not &lt;code&gt;/dev/sdc3&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;/tezsign/tutorials/hardware-and-flashing/#flash-the-tezsign-image&#34;&gt;Flash the latest full image for your board&lt;/a&gt;, preferably to a fresh SD card so the original remains intact until the replacement is verified.&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;/tezsign/tutorials/back-up-and-restore-data/#restore-to-a-newly-flashed-card&#34;&gt;Restore the backed-up folder&lt;/a&gt; to &lt;code&gt;data/tezsign&lt;/code&gt; on the new card. Copy the whole folder to preserve the keys and signer state.&lt;/li&gt;
+&lt;li&gt;Follow &lt;a href=&#34;/tezsign/tutorials/back-up-and-restore-data/#verify-after-restore&#34;&gt;Verify After Restore&lt;/a&gt;. A missing &lt;code&gt;level2.bin&lt;/code&gt; alone does not invalidate the restored keys or require manual HWM setting; see &lt;a href=&#34;/tezsign/tutorials/high-watermark-recovery/&#34;&gt;High-Watermark Recovery&lt;/a&gt; for the optional procedure. Keep the original card offline; never run two copies with the same keys at the same time.&lt;/li&gt;
 &lt;/ol&gt;
-&lt;p&gt;Do not use a full-card clone as the migration method for this case. Cloning preserves the old TezSign image generation; it does not move the card onto the new image.&lt;/p&gt;
+&lt;p&gt;A full-card clone preserves the old image and partition layout, so it cannot perform this migration. Do not delete partitions or bypass the updater&amp;rsquo;s layout checks to try to convert the card in place.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;⚠️ WARNING: Signer Compatibility&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;xtz.signer&lt;/code&gt; &lt;strong&gt;25.2.1 and newer requires TezSign &lt;code&gt;release-202610041210&lt;/code&gt; or newer&lt;/strong&gt;. Update TezSign before upgrading the signer to 25.2.1 or later, or the signer may have trouble detecting the device.&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h3 id=&#34;update-procedure&#34;&gt;Update Procedure&lt;/h3&gt;
+&lt;p&gt;Use this procedure only after confirming that the card has a compatible layout and backing up &lt;code&gt;data/tezsign&lt;/code&gt;.&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;strong&gt;Stop the device:&lt;/strong&gt; Disconnect the TezSign device from the baker machine. If you use external power, power it off.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stop the device:&lt;/strong&gt; Stop baking with this signer, disconnect the TezSign device from the baker machine, and power it off, including any external power supply.&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;Remove SD Card:&lt;/strong&gt; Eject the SD card from the device.&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;strong&gt;Connect to Manager:&lt;/strong&gt; Insert the SD card into the reader on your manager machine.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Connect to Manager:&lt;/strong&gt; Insert the SD card into the reader on your Linux manager machine.&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;Download Updater:&lt;/strong&gt;
-If you do not have it already, download the &lt;code&gt;tezsign_updater&lt;/code&gt; from the &lt;a href=&#34;https://github.com/tez-capital/tezsign/releases&#34;&gt;GitHub Releases page&lt;/a&gt;.&lt;/p&gt;
+Download the current &lt;code&gt;tezsign_updater&lt;/code&gt; for your Linux manager&amp;rsquo;s CPU architecture from the &lt;a href=&#34;https://github.com/tez-capital/tezsign/releases&#34;&gt;GitHub Releases page&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;&lt;em&gt;Example command format to download and make executable. Replace &lt;code&gt;&amp;lt;release-tag&amp;gt;&lt;/code&gt; and the asset name with the current release from GitHub:&lt;/em&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ol&gt;
@@ -270,21 +351,26 @@ Execute the updater tool. It will automatically scan for viable SD cards, check 
 &lt;ol start=&#34;6&#34;&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;Select SD Card:&lt;/strong&gt;
-Choose the SD card you wish to flash from the available list. The tool will indicate &lt;strong&gt;OK&lt;/strong&gt; for devices that match the TezSign layout.&lt;/p&gt;
+Check the disk path, size, and model against &lt;code&gt;lsblk&lt;/code&gt;, then choose the intended SD card. The tool will indicate &lt;strong&gt;OK&lt;/strong&gt; for devices that pass its detection checks. Selecting the card starts the automatic image download and update flow.&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;strong&gt;Choose Update Type:&lt;/strong&gt;
-Select the kind of update you wish to perform:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Full:&lt;/strong&gt; Updates all partitions except the data partition. &lt;em&gt;(Slower)&lt;/em&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;App:&lt;/strong&gt; Updates only the TezSign application. &lt;em&gt;(Fast)&lt;/em&gt;&lt;/li&gt;
-&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Wait for the Full Update:&lt;/strong&gt;
+The current updater performs a &lt;strong&gt;full&lt;/strong&gt; update automatically; there is no &lt;strong&gt;App&lt;/strong&gt; update choice. On a compatible three-partition card, it updates &lt;code&gt;boot&lt;/code&gt; and &lt;code&gt;app&lt;/code&gt; while preserving &lt;code&gt;data&lt;/code&gt;. Wait for the success message before removing the card.&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;Finish:&lt;/strong&gt;
-Once the update is complete, remove the SD card from your manager machine, insert it back into your TezSign device, and reconnect it to the baker machine.&lt;/p&gt;
+Safely eject the SD card from your manager machine, insert it back into your TezSign device, and reconnect it to the baker machine. Check &lt;code&gt;tezbake tezsign status&lt;/code&gt;, unlock the keys as usual, and verify the signer and baker status before considering the update complete.&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ol&gt;
+&lt;h3 id=&#34;troubleshooting&#34;&gt;Troubleshooting&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;device does not match TezSign layout&lt;/code&gt;&lt;/strong&gt; means the selected disk failed the updater&amp;rsquo;s detection checks. It does not by itself mean the card is damaged.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;If &lt;code&gt;lsblk&lt;/code&gt; shows four partitions like the example above, use &lt;a href=&#34;#migrate-a-legacy-card&#34;&gt;Migrate a Legacy Card&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;If it shows three partitions, confirm the disk identity, the &lt;code&gt;app&lt;/code&gt; and &lt;code&gt;data&lt;/code&gt; labels, and that the &lt;code&gt;app&lt;/code&gt; filesystem is readable and contains &lt;code&gt;/tezsign&lt;/code&gt;. Partition count alone is insufficient.&lt;/li&gt;
+&lt;li&gt;If automatic image detection fails because &lt;code&gt;/.image-flavour&lt;/code&gt; is missing or unsupported, confirm the board model and use the backup, fresh-image, and restore procedure above. Do not guess or edit the flavour marker to force an update.&lt;/li&gt;
+&lt;li&gt;If the updater reports a boot/app partition size mismatch or a rootfs presence mismatch, the source image and card layout are incompatible. Use the migration procedure with the correct image for your board.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;If the layout is unclear, contact the team with the updater error and &lt;code&gt;lsblk&lt;/code&gt; output before flashing. Do not share the contents of &lt;code&gt;data/tezsign&lt;/code&gt;.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;related-guides&#34;&gt;Related Guides&lt;/h2&gt;
 &lt;ul&gt;
@@ -357,8 +443,63 @@ Once the update is complete, remove the SD card from your manager machine, inser
 &lt;/ul&gt;
 &lt;h2 id=&#34;flash-the-tezsign-image&#34;&gt;Flash the TezSign Image&lt;/h2&gt;
 &lt;p&gt;Download the latest image for your device from &lt;a href=&#34;https://github.com/tez-capital/tezsign/releases&#34;&gt;TezSign Releases&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;Extract the image after downloading it. The extracted image is usually around 1.5 GB to 2 GB.&lt;/p&gt;
-&lt;p&gt;Use &lt;a href=&#34;https://etcher.balena.io/&#34;&gt;Balena Etcher&lt;/a&gt; or another image flashing tool to flash the image to the microSD card.&lt;/p&gt;
+&lt;p&gt;Choose the &lt;code&gt;.img.xz&lt;/code&gt; asset for your board, such as &lt;code&gt;radxa-zero3.img.xz&lt;/code&gt; for the Radxa Zero 3W or &lt;code&gt;rpi0-2w.img.xz&lt;/code&gt; for the Raspberry Pi Zero 2W. Extract it to an &lt;code&gt;.img&lt;/code&gt; file on your computer before flashing. On Ubuntu or Debian, you can use your archive manager or the terminal commands below.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;Warning:&lt;/strong&gt; Flashing erases the entire selected card, including any TezSign keys and signer state. Before reusing a working TezSign card, follow &lt;a href=&#34;/tezsign/tutorials/back-up-and-restore-data/&#34;&gt;Back Up and Restore TezSign Data&lt;/a&gt; and verify your backup. Check the target card&amp;rsquo;s size and device name carefully so you do not overwrite your computer&amp;rsquo;s system disk or another drive.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;You do not need to format or partition the card first. Flashing writes the image and its partition layout to the whole card; copying the &lt;code&gt;.img&lt;/code&gt; file onto a mounted card does not flash it.&lt;/p&gt;
+&lt;h3 id=&#34;macos-or-windows-balena-etcher&#34;&gt;macOS or Windows: Balena Etcher&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Install and open &lt;a href=&#34;https://etcher.balena.io/&#34;&gt;Balena Etcher&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Insert the microSD card and choose &lt;strong&gt;Flash from file&lt;/strong&gt;, then select the extracted &lt;code&gt;.img&lt;/code&gt; file.&lt;/li&gt;
+&lt;li&gt;Choose &lt;strong&gt;Select target&lt;/strong&gt; and select the microSD card.&lt;/li&gt;
+&lt;li&gt;Click &lt;strong&gt;Flash!&lt;/strong&gt; and wait for both writing and validation to finish successfully before removing the card.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;If the operating system offers to format or initialize the flashed card, cancel that prompt.&lt;/p&gt;
+&lt;h3 id=&#34;ubuntu-or-debian-desktop-gnome-disks&#34;&gt;Ubuntu or Debian Desktop: GNOME Disks&lt;/h3&gt;
+&lt;p&gt;Use &lt;strong&gt;Disks&lt;/strong&gt; (GNOME Disks) if your computer has a graphical desktop. If it is not installed, open a terminal and run:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo apt update
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo apt install gnome-disk-utility
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;ol&gt;
+&lt;li&gt;Insert the microSD card and open &lt;strong&gt;Disks&lt;/strong&gt; from the application menu, or run &lt;code&gt;gnome-disks&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Select the microSD card in the left sidebar. Confirm its capacity and device name match the intended card.&lt;/li&gt;
+&lt;li&gt;Open the drive menu in the window header and choose &lt;strong&gt;Restore Disk Image…&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;Select the extracted &lt;code&gt;.img&lt;/code&gt; file, click &lt;strong&gt;Start Restoring…&lt;/strong&gt;, and confirm the target. Enter your administrator password if asked.&lt;/li&gt;
+&lt;li&gt;Wait for the operation to finish without errors, then use the eject or power-off button for the card before removing it.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Use the drive-level &lt;strong&gt;Restore Disk Image…&lt;/strong&gt; action, not a partition formatting action. See &lt;a href=&#34;https://ubuntu.com/desktop/docs/en/latest/how-to/create-a-bootable-usb-stick/#using-disks&#34;&gt;Ubuntu&amp;rsquo;s GNOME Disks instructions&lt;/a&gt; for an illustrated walkthrough of the same process.&lt;/p&gt;
+&lt;h3 id=&#34;ubuntu-or-debian-terminal-no-desktop-required&#34;&gt;Ubuntu or Debian Terminal: No Desktop Required&lt;/h3&gt;
+&lt;p&gt;This method also works on a machine without a graphical desktop, including over SSH with the card reader attached to that machine.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;Extract the downloaded image if you have not already done so. Replace the example path with your downloaded &lt;code&gt;.img.xz&lt;/code&gt; file. &lt;code&gt;--keep&lt;/code&gt; preserves the compressed download.&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo apt update
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo apt install xz-utils
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;xz --decompress --keep &lt;span style=&#34;color:#4e9a06&#34;&gt;&amp;#34;/path/to/tezsign.img.xz&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Continue only when extraction succeeds. The next steps use the resulting &lt;code&gt;.img&lt;/code&gt; file, not the compressed &lt;code&gt;.img.xz&lt;/code&gt; file.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Run this command before inserting the card, then again after inserting it. Identify the newly appearing card by its size and model:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;lsblk -p -o NAME,SIZE,MODEL,TYPE,MOUNTPOINTS
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;The target must be the &lt;strong&gt;whole card&lt;/strong&gt;, such as &lt;code&gt;/dev/sdb&lt;/code&gt; or &lt;code&gt;/dev/mmcblk0&lt;/code&gt;, not a partition such as &lt;code&gt;/dev/sdb1&lt;/code&gt; or &lt;code&gt;/dev/mmcblk0p1&lt;/code&gt;. These are examples only; use the device name shown on your machine. Never select the disk containing your system&amp;rsquo;s &lt;code&gt;/&lt;/code&gt;, &lt;code&gt;/boot&lt;/code&gt;, or swap.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Unmount each mounted partition on the target card. For example, if a card partition appears as &lt;code&gt;/dev/sdX1&lt;/code&gt; with a mount point:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo umount /dev/sdX1
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Replace that placeholder with the actual partition name, such as &lt;code&gt;/dev/mmcblk0p1&lt;/code&gt; for a built-in reader. Repeat for every mounted partition on the card, then run &lt;code&gt;lsblk&lt;/code&gt; again to confirm that none has a mount point. If a partition is busy, close any file manager or terminal using it and retry; do not flash while it is mounted.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Replace both placeholders below: &lt;code&gt;if=&lt;/code&gt; must point to your extracted image, and &lt;code&gt;of=&lt;/code&gt; must point to the &lt;strong&gt;whole target card&lt;/strong&gt;. Check them before running the command:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo dd &lt;span style=&#34;color:#204a87;font-weight:bold&#34;&gt;if&lt;/span&gt;&lt;span style=&#34;color:#ce5c00;font-weight:bold&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#4e9a06&#34;&gt;&amp;#34;/path/to/tezsign.img&amp;#34;&lt;/span&gt; &lt;span style=&#34;color:#000&#34;&gt;of&lt;/span&gt;&lt;span style=&#34;color:#ce5c00;font-weight:bold&#34;&gt;=&lt;/span&gt;/dev/sdX &lt;span style=&#34;color:#000&#34;&gt;bs&lt;/span&gt;&lt;span style=&#34;color:#ce5c00;font-weight:bold&#34;&gt;=&lt;/span&gt;4M &lt;span style=&#34;color:#000&#34;&gt;status&lt;/span&gt;&lt;span style=&#34;color:#ce5c00;font-weight:bold&#34;&gt;=&lt;/span&gt;progress &lt;span style=&#34;color:#000&#34;&gt;conv&lt;/span&gt;&lt;span style=&#34;color:#ce5c00;font-weight:bold&#34;&gt;=&lt;/span&gt;fsync,nocreat
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;code&gt;status=progress&lt;/code&gt; displays write progress. &lt;code&gt;conv=fsync&lt;/code&gt; flushes the write before &lt;code&gt;dd&lt;/code&gt; finishes, and &lt;code&gt;nocreat&lt;/code&gt; prevents a mistyped, nonexistent target path from being created as a regular file. &lt;code&gt;dd&lt;/code&gt; does not ask for confirmation or validate the image after writing.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Wait until &lt;code&gt;dd&lt;/code&gt; returns to the prompt without errors, then run:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sync
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Wait for &lt;code&gt;sync&lt;/code&gt; to finish. If the desktop has mounted any card partitions again, unmount them before removing the card. If writing reported an error, do not use the card as a completed flash.&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&#34;after-flashing&#34;&gt;After Flashing&lt;/h3&gt;
 &lt;p&gt;On Linux, a current TezSign card has three partitions:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;code&gt;app&lt;/code&gt;&lt;/li&gt;
@@ -366,6 +507,7 @@ Once the update is complete, remove the SD card from your manager machine, inser
 &lt;li&gt;&lt;code&gt;data&lt;/code&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;The &lt;code&gt;data&lt;/code&gt; partition contains the &lt;code&gt;tezsign&lt;/code&gt; folder used for backup, restore, and migration. macOS does not mount the &lt;code&gt;data&lt;/code&gt; partition correctly, so use Linux for TezSign data backup and restore work.&lt;/p&gt;
+&lt;p&gt;Legacy cards may instead have four partitions, such as &lt;code&gt;RPICFG&lt;/code&gt;, &lt;code&gt;armbi_root&lt;/code&gt;, &lt;code&gt;app&lt;/code&gt;, and &lt;code&gt;data&lt;/code&gt;. These need a fresh image plus a &lt;code&gt;data/tezsign&lt;/code&gt; restore to migrate to the current layout. Check &lt;a href=&#34;/tezsign/tutorials/updating/#check-image-compatibility&#34;&gt;Updating TezSign&lt;/a&gt; using the actual card layout rather than its image date.&lt;/p&gt;
 &lt;p&gt;See &lt;a href=&#34;/tezsign/tutorials/back-up-and-restore-data/&#34;&gt;Back Up and Restore TezSign Data&lt;/a&gt; before updating, reflashing, or migrating a TezSign card.&lt;/p&gt;
 &lt;p&gt;For same-image spare cards, you can also clone a working SD card. A dual-slot reader or two USB SD-card readers makes this easiest. Cloning is a backup method, not a way to move onto a newer TezSign image generation.&lt;/p&gt;
 &lt;hr&gt;
@@ -386,6 +528,9 @@ Once the update is complete, remove the SD card from your manager machine, inser
         
         &lt;h2 id=&#34;when-to-use-this&#34;&gt;When to Use This&lt;/h2&gt;
 &lt;p&gt;Use this KB if TezSign does not appear over USB, disconnects unexpectedly, fails to boot from host power, or shows USB timeout errors.&lt;/p&gt;
+&lt;h2 id=&#34;check-versions-and-logs-first&#34;&gt;Check Versions and Logs First&lt;/h2&gt;
+&lt;p&gt;If the problem began after a TezBake/signer upgrade, or the log says &lt;code&gt;vendor probe failed&lt;/code&gt; or &lt;code&gt;bad reply (iface) n=0&lt;/code&gt;, start with &lt;a href=&#34;/tezsign/tutorials/troubleshooting/&#34;&gt;Troubleshooting TezSign&lt;/a&gt;. It separates host/gadget compatibility from physical USB faults and provides read-only version and log checks.&lt;/p&gt;
+&lt;p&gt;Collect those checks before resets or hardware changes. The same symptom on a second Pi or card does not by itself identify the cause, and an older spare may have an incompatible image.&lt;/p&gt;
 &lt;h2 id=&#34;power-checklist&#34;&gt;Power Checklist&lt;/h2&gt;
 &lt;p&gt;In some cases, powering the TezSign device only through the OTG USB port may not provide consistent power.&lt;/p&gt;
 &lt;p&gt;Try these options:&lt;/p&gt;
@@ -421,7 +566,7 @@ Once the update is complete, remove the SD card from your manager machine, inser
 &lt;li&gt;Check BIOS settings for xHCI mode, USB suspend, legacy USB support, and always-on USB power.&lt;/li&gt;
 &lt;/ol&gt;
 &lt;h2 id=&#34;reset-the-usb-port&#34;&gt;Reset the USB Port&lt;/h2&gt;
-&lt;p&gt;If the device stops responding:&lt;/p&gt;
+&lt;p&gt;After collecting logs and checking host/gadget compatibility, a USB reset may help an unresponsive device. This interrupts signing. On mainnet, &lt;a href=&#34;/getting-started/baker-signal/#plan-maintenance&#34;&gt;check your baker’s maintenance gap on Tezos.Systems&lt;/a&gt; before a planned reset.&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign advanced usb-port-reset
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake stop --signer
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake start --signer
@@ -471,6 +616,7 @@ Once the update is complete, remove the SD card from your manager machine, inser
 &lt;li&gt;No local Octez alias named &lt;code&gt;consensus&lt;/code&gt; remains.&lt;/li&gt;
 &lt;li&gt;The on-chain consensus key is unchanged; only local alias wiring changed.&lt;/li&gt;
 &lt;/ul&gt;
+&lt;p&gt;On mainnet, &lt;a href=&#34;/getting-started/baker-signal/#check-attestation-and-dal&#34;&gt;check for fresh consensus and DAL attestations in Baker Signal&lt;/a&gt; after applying the alias changes.&lt;/p&gt;
 &lt;p&gt;The TezSign device/internal key may still be named &lt;code&gt;consensus&lt;/code&gt;. This cleanup only removes stale local Octez aliases from the node and signer daemon wallets.&lt;/p&gt;
 &lt;hr&gt;
 &lt;p&gt;Any questions/comments/concerns? Please contact the Tez Capital team on
@@ -489,19 +635,46 @@ Once the update is complete, remove the SD card from your manager machine, inser
         
         
         &lt;h2 id=&#34;when-to-use-this&#34;&gt;When to Use This&lt;/h2&gt;
-&lt;p&gt;Use this during TezSign failover, SD-card restore, or migration when a backup TezSign card may resume signing for an active baker.&lt;/p&gt;
-&lt;p&gt;The high watermark (HWM) prevents a signer from signing at or below a level it has already signed. Setting it correctly reduces the risk of accidental double signing during recovery.&lt;/p&gt;
+&lt;p&gt;Use this to understand missing or stale high-watermark (HWM) state, or when you choose to set an explicit starting level during failover, SD-card restore, or migration.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;You do not need to preserve &lt;code&gt;level2.bin&lt;/code&gt; or manually set HWM for every normal migration.&lt;/strong&gt; Restore the whole &lt;code&gt;tezsign&lt;/code&gt; folder, keep the original signer offline, and use one active baker with these keys. TezSign recreates missing HWM state on unlock and advances it with subsequent signatures. A backup made before first use can legitimately lack this file.&lt;/p&gt;
+&lt;p&gt;HWM records a separate level and round for blocks, preattestations, and attestations. TezSign rejects a request whose level/round does not advance that signing kind&amp;rsquo;s watermark. The file is persisted state, but it is not a key file or a requirement for restoring the existing key identity.&lt;/p&gt;
+&lt;p&gt;Recreated state starts without the previous signing history. Copy existing state as part of the whole-folder backup when available; do not delete it to fix a signing error. A spare&amp;rsquo;s state becomes stale if the original signs after the backup was made. Manually advancing HWM is an optional extra precaution before switching to that spare.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;🚨 CRITICAL:&lt;/strong&gt; Only one baker may use these signing keys at a time. HWM settings do not coordinate two devices and do not make concurrent operation safe. Confirm the original cannot sign before starting the replacement; waiting a fixed number of blocks is not a substitute.&lt;/p&gt;
+&lt;/blockquote&gt;
 &lt;h2 id=&#34;set-levels-for-each-signing-alias&#34;&gt;Set Levels for Each Signing Alias&lt;/h2&gt;
-&lt;p&gt;Use the current chain level, or current level plus a small safety margin such as &lt;code&gt;+10&lt;/code&gt; during failover:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign advanced set-level consensus &amp;lt;level&amp;gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign advanced set-level companion &amp;lt;level&amp;gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Run the command for each TezSign device key alias that signs for the baker. The common aliases are &lt;code&gt;consensus&lt;/code&gt; and &lt;code&gt;companion&lt;/code&gt;. If you used different TezSign device aliases, replace them.&lt;/p&gt;
-&lt;p&gt;These are TezSign device key aliases, not necessarily the local Octez aliases loaded by the baker. For example, your TezSign device key may still be named &lt;code&gt;consensus&lt;/code&gt; even if TezBake loads it locally as &lt;code&gt;baker&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Use this procedure only if you choose to set levels manually. It updates HWM state without creating keys or changing their identities.&lt;/p&gt;
+&lt;h3 id=&#34;1-stop-signing-and-isolate-the-original&#34;&gt;1. Stop Signing and Isolate the Original&lt;/h3&gt;
+&lt;p&gt;Stop the local services before connecting the restored device, and keep every other baker using the same keys stopped. Disconnect the original signer.&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake stop
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake info
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Confirm that the baker and signer services are stopped. This also prevents an automatic-unlock service from making the spare available before you finish checking it. Connect only the restored device; keep services stopped while running the management commands below.&lt;/p&gt;
+&lt;h3 id=&#34;2-unlock-and-inspect-the-keys&#34;&gt;2. Unlock and Inspect the Keys&lt;/h3&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign status
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign unlock
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign status --full
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Confirm the expected public addresses and &lt;code&gt;UNLOCKED&lt;/code&gt; state. &lt;strong&gt;Unlock is required before &lt;code&gt;set-level&lt;/code&gt;.&lt;/strong&gt; A locked-key status report does not expose its persisted HWM, so zero counters while locked are not proof of lost state.&lt;/p&gt;
+&lt;p&gt;Record the block, preattestation, and attestation levels for every signing alias. The common device aliases are &lt;code&gt;consensus&lt;/code&gt; and &lt;code&gt;companion&lt;/code&gt;; these may differ from local Octez aliases such as &lt;code&gt;baker&lt;/code&gt;.&lt;/p&gt;
+&lt;h3 id=&#34;3-choose-a-fresh-target-level&#34;&gt;3. Choose a Fresh Target Level&lt;/h3&gt;
+&lt;p&gt;Read the current level from a trusted, synchronized RPC for the baker&amp;rsquo;s network. For mainnet, this read-only example uses a public RPC because &lt;code&gt;tezbake stop&lt;/code&gt; also stops the local node:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;curl -fsS --max-time &lt;span style=&#34;color:#0000cf;font-weight:bold&#34;&gt;15&lt;/span&gt; https://rpc.tzkt.io/mainnet/chains/main/blocks/head/header
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Check the response&amp;rsquo;s network and timestamp as well as its &lt;code&gt;level&lt;/code&gt;. For a testnet, use that testnet&amp;rsquo;s RPC instead. Choose a target above the fresh chain level and all existing HWM levels for the keys being prepared; a margin such as &lt;code&gt;+10&lt;/code&gt; is a common recovery choice. Use a fresh value at the time of the switch, not a number copied from a support conversation.&lt;/p&gt;
+&lt;h3 id=&#34;4-set-and-verify-each-alias&#34;&gt;4. Set and Verify Each Alias&lt;/h3&gt;
+&lt;p&gt;Replace &lt;code&gt;&amp;lt;target-level&amp;gt;&lt;/code&gt; with the integer you chose, and replace the aliases if your device uses different names:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign advanced set-level consensus &amp;lt;target-level&amp;gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign advanced set-level companion &amp;lt;target-level&amp;gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign status --full
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;For each alias, verify &lt;code&gt;UNLOCKED&lt;/code&gt; and that all three HWM levels equal the target, with rounds reset to &lt;code&gt;0&lt;/code&gt;. Current firmware requires a target strictly greater than each existing level. If a command fails, inspect the error and current state before proceeding; do not delete HWM files or try to lower the counters.&lt;/p&gt;
+&lt;h3 id=&#34;5-resume-or-store-the-spare&#34;&gt;5. Resume or Store the Spare&lt;/h3&gt;
+&lt;p&gt;For a spare-card test, disconnect and store it offline. For an actual failover, with the original still unable to sign:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake start
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake info --signer
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake info
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake info --dal
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Setting a target ahead of the chain can temporarily reject signing requests until the chain advances past that target. Check the signer/baker logs and verify resumed attestations; do not lower HWM to remove this expected delay.&lt;/p&gt;
+&lt;p&gt;Once the chain passes that level, &lt;a href=&#34;/getting-started/baker-signal/#check-attestation-and-dal&#34;&gt;check Baker Signal on Tezos.Systems&lt;/a&gt; for new attestations from the recovered mainnet baker.&lt;/p&gt;
 &lt;h2 id=&#34;failover-example&#34;&gt;Failover Example&lt;/h2&gt;
-&lt;p&gt;If the current level is &lt;code&gt;8000000&lt;/code&gt; and you want a small safety margin:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign advanced set-level consensus &lt;span style=&#34;color:#0000cf;font-weight:bold&#34;&gt;8000010&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign advanced set-level companion &lt;span style=&#34;color:#0000cf;font-weight:bold&#34;&gt;8000010&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Do not lower a high-watermark level casually. Only change it when you are intentionally preparing a restored, migrated, or backup TezSign card to resume baking safely.&lt;/p&gt;
+&lt;p&gt;If a fresh chain check reports level &lt;code&gt;8000000&lt;/code&gt; and all recorded counters are lower, &lt;code&gt;8000010&lt;/code&gt; illustrates a target with a ten-level margin. This is an example only. Recalculate for the current chain and the actual device counters before running the commands above.&lt;/p&gt;
 &lt;h2 id=&#34;related-guides&#34;&gt;Related Guides&lt;/h2&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;a href=&#34;/tezsign/tutorials/back-up-and-restore-data/&#34;&gt;Back Up and Restore TezSign Data&lt;/a&gt; - Restore the TezSign data folder&lt;/li&gt;
@@ -578,7 +751,176 @@ Once the update is complete, remove the SD card from your manager machine, inser
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;verify&#34;&gt;Verify&lt;/h2&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign status
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake info --signer
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;hr&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;forgotten-unlock-password&#34;&gt;Forgotten Unlock Password&lt;/h2&gt;
+&lt;p&gt;Reflashing firmware, restoring a backup, or setting HWM does not reset the password protecting the existing keys. Do not initialize a replacement master store, delete keys, or generate new keys as a password-recovery step.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;Check your password manager or other private password record.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;If automatic unlock was configured, check the existing &lt;code&gt;tezsign.secret&lt;/code&gt; in the signer installation &lt;strong&gt;locally and privately&lt;/strong&gt;. A standard installation uses &lt;code&gt;/bake-buddy/signer/tezsign.secret&lt;/code&gt;; custom installations may differ. The generated TezSign service script also contains the unlock password. Do not paste either file or the service environment into a support chat.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;If you remember possible passwords, try them using the normal interactive command:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign unlock
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;An incorrect password attempt does not replace the encrypted key files. Current firmware rate-limits secured requests and may report &lt;code&gt;unlock throttled&lt;/code&gt;; wait for the indicated retry time. Do not run a repeated guessing loop.&lt;/p&gt;
+&lt;p&gt;If no valid password or saved copy can be recovered, there is no password-reset command that decrypts the existing backup. Preserve the card and backups and contact the team to plan replacement consensus/companion keys through the baker&amp;rsquo;s manager account. This is a key-rotation task, not a firmware or HWM repair.&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;Any questions/comments/concerns? Please contact the Tez Capital team on
+&lt;a href=&#34;https://discord.gg/cVGMA4MaNM&#34;&gt;Discord&lt;/a&gt; or &lt;a href=&#34;https://t.me/tezcapital&#34;&gt;Telegram&lt;/a&gt;&lt;/p&gt;
+
+      </description>
+    </item>
+    
+    <item>
+      <title>Tezsign: Troubleshooting TezSign</title>
+      <link>/tezsign/tutorials/troubleshooting/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>/tezsign/tutorials/troubleshooting/</guid>
+      <description>
+        
+        
+        &lt;h2 id=&#34;start-with-the-symptom&#34;&gt;Start with the Symptom&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Symptom&lt;/th&gt;
+&lt;th&gt;Next step&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;vendor probe failed&lt;/code&gt;, &lt;code&gt;bad reply (iface) n=0&lt;/code&gt;, or a signer restart loop after an upgrade&lt;/td&gt;
+&lt;td&gt;Check &lt;a href=&#34;#host-and-gadget-compatibility&#34;&gt;Host and Gadget Compatibility&lt;/a&gt;.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Device absent from &lt;code&gt;lsusb&lt;/code&gt;, intermittent disconnects, or USB timeouts&lt;/td&gt;
+&lt;td&gt;Collect the checks below, then see &lt;a href=&#34;/tezsign/tutorials/usb-power-reliability/&#34;&gt;USB and Power Reliability&lt;/a&gt;.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Updater says &lt;code&gt;device does not match TezSign layout&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Inspect the card using &lt;a href=&#34;/tezsign/tutorials/updating/#check-image-compatibility&#34;&gt;Check Image Compatibility&lt;/a&gt;.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Backup contains only &lt;code&gt;master.json&lt;/code&gt; and &lt;code&gt;seed.bin&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Recover the whole folder, including per-alias key files; see &lt;a href=&#34;/tezsign/tutorials/back-up-and-restore-data/#key-files-and-signing-state&#34;&gt;Key Files and Signing State&lt;/a&gt;.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Backup has the keys but no &lt;code&gt;level2.bin&lt;/code&gt;, or unlocked HWM counters are zero&lt;/td&gt;
+&lt;td&gt;Read &lt;a href=&#34;/tezsign/tutorials/high-watermark-recovery/&#34;&gt;High-Watermark Recovery&lt;/a&gt;. Missing HWM state alone does not require another restore or mandatory manual setting.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Keys are &lt;code&gt;LOCKED&lt;/code&gt; and the password is forgotten&lt;/td&gt;
+&lt;td&gt;See &lt;a href=&#34;/tezsign/tutorials/automatic-unlock/#forgotten-unlock-password&#34;&gt;Forgotten Unlock Password&lt;/a&gt;.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Keys are unlocked but the baker says a tz4 key was not provided&lt;/td&gt;
+&lt;td&gt;Check &lt;a href=&#34;/tezbake/tutorials/troubleshooting/#missing-tz4-consensus-or-companion-alias&#34;&gt;Missing tz4 Consensus or Companion Alias&lt;/a&gt;.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&#34;collect-read-only-checks-first&#34;&gt;Collect Read-Only Checks First&lt;/h2&gt;
+&lt;p&gt;On the baker host, save the output of:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake info --signer
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake signer info
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign list-devices
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign version
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign status --full
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;lsusb
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;If a device query fails, save its exact error and continue with the available checks. A failed version query does not identify which image is on the card.&lt;/p&gt;
+&lt;p&gt;On a default Linux TezBake installation, collect a bounded log sample:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo journalctl -u bb-default-signer-tezsign.service -n &lt;span style=&#34;color:#0000cf;font-weight:bold&#34;&gt;200&lt;/span&gt; --no-pager
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo journalctl -k -n &lt;span style=&#34;color:#0000cf;font-weight:bold&#34;&gt;200&lt;/span&gt; --no-pager
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;If your instance uses another service name, use the name shown by &lt;code&gt;tezbake info --signer&lt;/code&gt;. Record the Pi/Radxa model, power source, cable/port arrangement, and what changed before the failure. Keep passwords, private key files, and automatic-unlock configuration out of shared logs.&lt;/p&gt;
+&lt;h3 id=&#34;know-which-version-you-are-reading&#34;&gt;Know Which Version You Are Reading&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Check&lt;/th&gt;
+&lt;th&gt;What it identifies&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;tezbake info --signer&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Signer service and wallet status.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;tezbake signer info&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Installed signer package metadata, including its package version.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;tezbake tezsign version&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;The connected &lt;strong&gt;gadget&amp;rsquo;s SD-card image&lt;/strong&gt; version and build date. It does not report the host executable&amp;rsquo;s build.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;app/.image-version&lt;/code&gt;, &lt;code&gt;.image-date&lt;/code&gt;, &lt;code&gt;.image-flavour&lt;/code&gt; on the SD card&lt;/td&gt;
+&lt;td&gt;Offline gadget-image identity and board flavour.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Installed host executable checksum matched to an official release asset&lt;/td&gt;
+&lt;td&gt;The specific host binary installed on the baker.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The host is the program running on the baker; the gadget is the TezSign device and its SD-card image. Neither the TezBake version nor the date you flashed a card identifies both components. A TezBake signer upgrade can replace the host program even when you did not download TezSign separately.&lt;/p&gt;
+&lt;p&gt;For the standard &lt;code&gt;/bake-buddy&lt;/code&gt; installation, the host checksum can be collected without running it:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sha256sum /bake-buddy/signer/bin/tezsign
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Use the actual signer installation path if yours differs. Compare the checksum with the corresponding host asset on &lt;a href=&#34;https://github.com/tez-capital/tezsign/releases&#34;&gt;TezSign Releases&lt;/a&gt;. Do not infer the host build from a gadget version response.&lt;/p&gt;
+&lt;h3 id=&#34;identify-an-unreachable-gadget-offline&#34;&gt;Identify an Unreachable Gadget Offline&lt;/h3&gt;
+&lt;p&gt;Stop baking with this signer, disconnect it, and remove all power before moving its SD card to a trusted Linux computer. Inspect the partition labels:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;lsblk -p -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINTS
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Find &lt;code&gt;app&lt;/code&gt; on the intended card. Replace &lt;code&gt;/dev/APP_PARTITION&lt;/code&gt; below with that exact partition path; do not assume its number from another card&amp;rsquo;s layout. If it is already mounted, use its existing mount point in the &lt;code&gt;cat&lt;/code&gt; commands instead.&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo mkdir -p /mnt/tezsign-app
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo mount -o ro /dev/APP_PARTITION /mnt/tezsign-app
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo cat /mnt/tezsign-app/.image-version
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo cat /mnt/tezsign-app/.image-date
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo cat /mnt/tezsign-app/.image-flavour
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo umount /mnt/tezsign-app
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;These are image metadata files in &lt;code&gt;app&lt;/code&gt;; you do not need to read private files from &lt;code&gt;data/tezsign&lt;/code&gt;. Missing metadata should be reported as missing, rather than replaced with a guessed version.&lt;/p&gt;
+&lt;h2 id=&#34;host-and-gadget-compatibility&#34;&gt;Host and Gadget Compatibility&lt;/h2&gt;
+&lt;p&gt;The October 4, 2026 &lt;a href=&#34;https://github.com/tez-capital/tezsign/releases/tag/release-202610041210&#34;&gt;release-202610041210&lt;/a&gt; changed the host&amp;rsquo;s USB readiness probe. The matching gadget accepts both the new and legacy probe formats, so &lt;strong&gt;update an older gadget before installing the newer host&lt;/strong&gt;.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Host and gadget combination&lt;/th&gt;
+&lt;th&gt;Readiness-probe compatibility&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;June 15, 2026 host (&lt;code&gt;5bdd894d8511&lt;/code&gt;) + June gadget&lt;/td&gt;
+&lt;td&gt;Both use the legacy probe. This is not the new-host/old-gadget mismatch.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;June host + October 4 or newer gadget&lt;/td&gt;
+&lt;td&gt;The newer gadget accepts the legacy host probe.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;October 4 or newer host + older gadget&lt;/td&gt;
+&lt;td&gt;Incompatible probe formats; update the gadget image.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;October 4 or newer host + matching/newer gadget&lt;/td&gt;
+&lt;td&gt;Probe formats are compatible; investigate remaining errors rather than assuming a mismatch.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The &lt;a href=&#34;https://github.com/tez-capital/tezsign/blob/release-202610041210/app/ffs_registrar/readme.md&#34;&gt;registrar compatibility note&lt;/a&gt; describes the new &lt;code&gt;0xC1&lt;/code&gt; and legacy &lt;code&gt;0x81&lt;/code&gt; request types. Errors such as &lt;code&gt;vendor probe failed: iface 1&lt;/code&gt;, &lt;code&gt;libusb: i/o error [code -1]&lt;/code&gt;, and &lt;code&gt;usbfs: process tezsign did not claim interface 1 before use&lt;/code&gt; are diagnostic clues, not proof of one cause on their own.&lt;/p&gt;
+&lt;h3 id=&#34;choose-the-update-order&#34;&gt;Choose the Update Order&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;If the gadget is already on a compatible October 4 or newer image, keep that card. Update an older host through &lt;code&gt;tezbake upgrade --signer&lt;/code&gt; during maintenance; there is no need to reflash the gadget just because the host is older.&lt;/li&gt;
+&lt;li&gt;If the gadget is older, &lt;a href=&#34;/tezsign/tutorials/back-up-and-restore-data/&#34;&gt;back up the whole &lt;code&gt;data/tezsign&lt;/code&gt; folder&lt;/a&gt; and &lt;a href=&#34;/tezsign/tutorials/updating/&#34;&gt;update or migrate the card&lt;/a&gt; first. Then update the signer package with &lt;code&gt;tezbake upgrade --signer&lt;/code&gt; if needed. If the host was already upgraded, bringing the gadget to a compatible release addresses that mismatch.&lt;/li&gt;
+&lt;li&gt;If both versions are compatible and errors persist, follow &lt;a href=&#34;/tezsign/tutorials/usb-power-reliability/&#34;&gt;USB and Power Reliability&lt;/a&gt;. A port reset does not change firmware compatibility.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;An older spare is not automatically a useful recovery card: check its image compatibility and key identity before switching. Reflashing it with a supported image and restoring the whole folder can keep the original card intact. Keep only one baker using these keys active.&lt;/p&gt;
+&lt;h3 id=&#34;verify-recovery&#34;&gt;Verify Recovery&lt;/h3&gt;
+&lt;p&gt;With only the intended signer connected, confirm the gadget version, expected public addresses, and unlocked key state. Check &lt;code&gt;tezbake info --signer&lt;/code&gt;, then inspect recent signer logs to ensure the restart loop and probe errors have stopped. Finally, verify successful signing and resumed attestations in the baker logs and &lt;a href=&#34;/getting-started/baker-signal/#check-attestation-and-dal&#34;&gt;on Tezos.Systems after the restart&lt;/a&gt;. USB enumeration or a successful unlock alone is not proof of resumed baking.&lt;/p&gt;
+&lt;p&gt;If the failure remains, send the team the version evidence, exact error, and bounded logs collected above. Avoid changing key identities, HWM, and backend configuration together while diagnosing a USB connection failure.&lt;/p&gt;
+&lt;hr&gt;
 &lt;p&gt;Any questions/comments/concerns? Please contact the Tez Capital team on
 &lt;a href=&#34;https://discord.gg/cVGMA4MaNM&#34;&gt;Discord&lt;/a&gt; or &lt;a href=&#34;https://t.me/tezcapital&#34;&gt;Telegram&lt;/a&gt;&lt;/p&gt;
 

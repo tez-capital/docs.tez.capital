@@ -29,7 +29,7 @@
 <meta itemprop="name" content="Failover Procedure">
 <meta itemprop="description" content="How to safely switch to your backup baker when your primary fails">
 
-<meta itemprop="wordCount" content="833">
+<meta itemprop="wordCount" content="940">
 <meta itemprop="keywords" content="" /><meta name="twitter:card" content="summary"/>
 <meta name="twitter:title" content="Failover Procedure"/>
 <meta name="twitter:description" content="How to safely switch to your backup baker when your primary fails"/>
@@ -126,6 +126,8 @@
   <a href="/getting-started/ledger-vs-tezsign/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-getting-startedledger-vs-tezsign"><span class="">Ledger vs TezSign</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-getting-startedhardware-requirements-li">
   <a href="/getting-started/hardware-requirements/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-getting-startedhardware-requirements"><span class="">Hardware Requirements</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-getting-startedbaker-signal-li">
+  <a href="/getting-started/baker-signal/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-getting-startedbaker-signal"><span class="">Baker Signal on Tezos.Systems</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-getting-startedglossary-li">
   <a href="/getting-started/glossary/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-getting-startedglossary"><span class="">Glossary</span></a>
 </li>
@@ -201,6 +203,8 @@
   <a href="/tezbake/reference/cmd/tezbake_node/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_node"><span class="">tezbake_node</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_octez-signer-li">
   <a href="/tezbake/reference/cmd/tezbake_octez-signer/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_octez-signer"><span class="">tezbake_octez-signer</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_pack-li">
+  <a href="/tezbake/reference/cmd/tezbake_pack/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_pack"><span class="">tezbake_pack</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_pay-li">
   <a href="/tezbake/reference/cmd/tezbake_pay/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_pay"><span class="">tezbake_pay</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_peak-li">
@@ -227,6 +231,8 @@
   <a href="/tezbake/reference/cmd/tezbake_stop/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_stop"><span class="">tezbake_stop</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_tezsign-li">
   <a href="/tezbake/reference/cmd/tezbake_tezsign/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_tezsign"><span class="">tezbake_tezsign</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_unpack-li">
+  <a href="/tezbake/reference/cmd/tezbake_unpack/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_unpack"><span class="">tezbake_unpack</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_update-dal-profiles-li">
   <a href="/tezbake/reference/cmd/tezbake_update-dal-profiles/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_update-dal-profiles"><span class="">tezbake_update-dal-profiles</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_upgrade-li">
@@ -261,6 +267,8 @@
   <a href="/tezsign/tutorials/direct-backend/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezsigntutorialsdirect-backend"><span class="">Direct TezSign Backend</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezsigntutorialsautomatic-unlock-li">
   <a href="/tezsign/tutorials/automatic-unlock/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezsigntutorialsautomatic-unlock"><span class="">Automatic Unlock</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezsigntutorialstroubleshooting-li">
+  <a href="/tezsign/tutorials/troubleshooting/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezsigntutorialstroubleshooting"><span class="">Troubleshooting TezSign</span></a>
 </li>
   </ul>
 </li>
@@ -551,32 +559,28 @@
 <li><strong>TezSign</strong>: Unplug the USB cable from the primary computer</li>
 <li><strong>Ledger</strong>: Unplug from primary and close the Baking app</li>
 </ul>
-<p>If you cannot access the primary machine physically, wait at least 2-3 blocks (~12-18 seconds at 6-second block times) after the last known signing before proceeding.</p>
+<p>If you cannot access the primary physically, use a verified remote shutdown or other isolation that prevents it from signing. An unreachable host may still be baking. Waiting a fixed number of blocks does not establish that it has stopped.</p>
 <h3 id="step-4-note-current-block-level">Step 4: Note Current Block Level</h3>
 <p>Check the current block level on a block explorer:</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8f5902;font-style:italic"># Or use your backup node if synced</span>
 </span></span><span style="display:flex;"><span>tezbake info
-</span></span></code></pre></div><p>Record this level - you&rsquo;ll use it for the High Watermark (HWM).</p>
+</span></span></code></pre></div><p>Record the network and a fresh level if you plan to set HWM. For TezSign, this is an optional extra precaution; missing <code>level2.bin</code> alone does not make a restored key unusable.</p>
 <h3 id="step-5-setup-backup-signer">Step 5: Setup Backup Signer</h3>
-<p>Connect your backup signer to the backup computer:</p>
+<p>Keep the backup computer&rsquo;s baking and signer services stopped while preparing the signer:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>tezbake stop
+</span></span><span style="display:flex;"><span>tezbake info
+</span></span></code></pre></div><p>Confirm they are stopped, then connect only the backup signer.</p>
 <p><strong>For TezSign:</strong></p>
 <p>If the backup SD card is newly flashed, restore the <code>tezsign</code> folder from the <code>data</code> partition backup before using it. See <a href="/tezsign/tutorials/back-up-and-restore-data/">Back Up and Restore TezSign Data</a>.</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8f5902;font-style:italic"># Initialize if not already done</span>
-</span></span><span style="display:flex;"><span>tezbake setup-tezsign --init --platform
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8f5902;font-style:italic"># Set HWM for each TezSign signing alias</span>
-</span></span><span style="display:flex;"><span>tezbake tezsign advanced set-level consensus &lt;current_level+10&gt;
-</span></span><span style="display:flex;"><span>tezbake tezsign advanced set-level companion &lt;current_level+10&gt;
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8f5902;font-style:italic"># The device should already have keys from initial setup</span>
-</span></span><span style="display:flex;"><span><span style="color:#8f5902;font-style:italic"># Verify it&#39;s detected</span>
-</span></span><span style="display:flex;"><span>tezbake info
-</span></span></code></pre></div><p>Replace <code>consensus</code> and <code>companion</code> if your TezSign device uses different key aliases. These are TezSign device aliases, not necessarily the local Octez aliases loaded by the baker.</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>tezbake tezsign status
+</span></span><span style="display:flex;"><span>tezbake tezsign unlock
+</span></span><span style="display:flex;"><span>tezbake tezsign status --full
+</span></span></code></pre></div><p>Verify the expected public addresses and unlocked keys. Do not initialize a new master store or generate new keys to restore an existing signer. If you choose to set HWM manually, complete <a href="/tezsign/tutorials/high-watermark-recovery/">High-Watermark Recovery</a> before Step 6; unlock is required first, and the target must exceed the existing counters. Use the device aliases, which may differ from local Octez aliases.</p>
 <p><strong>For Ledger:</strong></p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8f5902;font-style:italic"># Import with HWM set to current block level + 10</span>
 </span></span><span style="display:flex;"><span>tezbake setup-ledger --platform --import-key --authorize --hwm &lt;current_level+10&gt;
 </span></span></code></pre></div><blockquote>
-<p><strong>ℹ️ INFO: HWM Safety Margin:</strong> Setting HWM slightly above current level ensures your backup won&rsquo;t sign any block the primary might have signed. For TezSign, set the level for every signing alias, commonly <code>consensus</code> and <code>companion</code>.</p>
+<p><strong>ℹ️ INFO: HWM Safety Margin:</strong> Advancing HWM adds a guard against older signing requests and may delay signing until the chain advances. It does not prevent an active primary from signing new levels too. The primary must remain unable to sign.</p>
 </blockquote>
 <h3 id="step-6-start-backup-baker">Step 6: Start Backup Baker</h3>
 <div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>tezbake start
@@ -589,7 +593,7 @@
 </span></span></code></pre></div><h3 id="step-7-verify-baking-resumes">Step 7: Verify Baking Resumes</h3>
 <p>Monitor your baker for the next few blocks:</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>tezbake node log baker -f
-</span></span></code></pre></div><p>You should see attestation and baking activity. Check block explorers to confirm your baker is producing blocks and attestations.</p>
+</span></span></code></pre></div><p>You should see attestation and baking activity. Once the backup is running, <a href="/getting-started/baker-signal/#check-attestation-and-dal">check Baker Signal on Tezos.Systems</a> for attestations at levels after the switch and for DAL participation as slots become eligible.</p>
 <h2 id="after-failover">After Failover</h2>
 <h3 id="investigate-primary-failure">Investigate Primary Failure</h3>
 <p>Once stable on backup, investigate what happened:</p>
@@ -607,22 +611,13 @@
 <li>Keep it ready for the next failover</li>
 </ol>
 <h3 id="update-hwm-on-repaired-primary">Update HWM on Repaired Primary</h3>
-<p>When the repaired machine becomes your backup:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8f5902;font-style:italic"># Set TezSign HWM to current level when you eventually need to use it</span>
-</span></span><span style="display:flex;"><span>tezbake tezsign advanced set-level consensus &lt;current_level&gt;
-</span></span><span style="display:flex;"><span>tezbake tezsign advanced set-level companion &lt;current_level&gt;
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8f5902;font-style:italic"># For Ledger, import or re-authorize with the current-level HWM</span>
-</span></span><span style="display:flex;"><span><span style="color:#8f5902;font-style:italic"># tezbake setup-ledger --platform --import-key --authorize --hwm &lt;current_level&gt;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8f5902;font-style:italic"># Don&#39;t pre-authorize - wait until needed</span>
-</span></span></code></pre></div><h2 id="emergency-cannot-access-primary">Emergency: Cannot Access Primary</h2>
+<p>Keep the repaired signer offline. At the next actual switch, stop and isolate the then-active signer first. Use a fresh chain level and inspect the restored device&rsquo;s current counters if you choose the optional <a href="/tezsign/tutorials/high-watermark-recovery/">TezSign HWM procedure</a>. For Ledger, use the current-level HWM when authorizing it at failover time.</p>
+<h2 id="emergency-cannot-access-primary">Emergency: Cannot Access Primary</h2>
 <p>If your primary is completely unreachable (fire, theft, hardware death):</p>
 <ol>
-<li><strong>Wait 2-3 minutes</strong> - Ensure any queued signatures complete</li>
-<li>Check block explorer - Note the last block your baker signed</li>
-<li>Set backup HWM to that level + 10</li>
-<li>Proceed with failover steps 5-7</li>
+<li>Establish that the primary cannot sign, through power-off, disconnection, or another verified isolation method. Network unreachability and silence on an explorer are insufficient by themselves.</li>
+<li>If that cannot be established, contact the team to plan recovery rather than enabling a second copy of the same keys.</li>
+<li>Once isolated, check a fresh chain level and continue with steps 4-7. Setting HWM or waiting a few minutes cannot make two active copies safe.</li>
 </ol>
 <h2 id="common-mistakes-to-avoid">Common Mistakes to Avoid</h2>
 <table>
@@ -638,8 +633,8 @@
 <td>Double baking → Slashing</td>
 </tr>
 <tr>
-<td>Not updating HWM</td>
-<td>Potentially signing at same level → Slashing</td>
+<td>Treating HWM as protection against a still-active primary</td>
+<td>Both copies can sign new levels</td>
 </tr>
 <tr>
 <td>Pre-authorizing backup signer</td>
@@ -653,11 +648,11 @@
 </table>
 <h2 id="failover-checklist">Failover Checklist</h2>
 <ul>
-<li><input disabled="" type="checkbox"> Primary confirmed down or stopped</li>
+<li><input disabled="" type="checkbox"> Primary verified unable to sign</li>
 <li><input disabled="" type="checkbox"> Primary signer physically disconnected</li>
 <li><input disabled="" type="checkbox"> Current block level noted</li>
 <li><input disabled="" type="checkbox"> Backup signer connected</li>
-<li><input disabled="" type="checkbox"> HWM set appropriately</li>
+<li><input disabled="" type="checkbox"> If manually setting TezSign HWM, unlock and level verification completed</li>
 <li><input disabled="" type="checkbox"> Backup baker started</li>
 <li><input disabled="" type="checkbox"> Attestations/blocks appearing in logs</li>
 <li><input disabled="" type="checkbox"> Block explorer confirms activity</li>

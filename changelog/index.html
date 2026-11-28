@@ -29,7 +29,7 @@
 <meta itemprop="name" content="What&#39;s New">
 <meta itemprop="description" content="Recent changes to Tez Capital tools and documentation">
 
-<meta itemprop="wordCount" content="1053">
+<meta itemprop="wordCount" content="1083">
 <meta itemprop="keywords" content="" /><meta name="twitter:card" content="summary"/>
 <meta name="twitter:title" content="What&#39;s New"/>
 <meta name="twitter:description" content="Recent changes to Tez Capital tools and documentation"/>
@@ -126,6 +126,8 @@
   <a href="/getting-started/ledger-vs-tezsign/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-getting-startedledger-vs-tezsign"><span class="">Ledger vs TezSign</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-getting-startedhardware-requirements-li">
   <a href="/getting-started/hardware-requirements/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-getting-startedhardware-requirements"><span class="">Hardware Requirements</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-getting-startedbaker-signal-li">
+  <a href="/getting-started/baker-signal/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-getting-startedbaker-signal"><span class="">Baker Signal on Tezos.Systems</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-getting-startedglossary-li">
   <a href="/getting-started/glossary/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-getting-startedglossary"><span class="">Glossary</span></a>
 </li>
@@ -201,6 +203,8 @@
   <a href="/tezbake/reference/cmd/tezbake_node/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_node"><span class="">tezbake_node</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_octez-signer-li">
   <a href="/tezbake/reference/cmd/tezbake_octez-signer/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_octez-signer"><span class="">tezbake_octez-signer</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_pack-li">
+  <a href="/tezbake/reference/cmd/tezbake_pack/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_pack"><span class="">tezbake_pack</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_pay-li">
   <a href="/tezbake/reference/cmd/tezbake_pay/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_pay"><span class="">tezbake_pay</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_peak-li">
@@ -227,6 +231,8 @@
   <a href="/tezbake/reference/cmd/tezbake_stop/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_stop"><span class="">tezbake_stop</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_tezsign-li">
   <a href="/tezbake/reference/cmd/tezbake_tezsign/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_tezsign"><span class="">tezbake_tezsign</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_unpack-li">
+  <a href="/tezbake/reference/cmd/tezbake_unpack/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_unpack"><span class="">tezbake_unpack</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_update-dal-profiles-li">
   <a href="/tezbake/reference/cmd/tezbake_update-dal-profiles/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_update-dal-profiles"><span class="">tezbake_update-dal-profiles</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_upgrade-li">
@@ -261,6 +267,8 @@
   <a href="/tezsign/tutorials/direct-backend/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezsigntutorialsdirect-backend"><span class="">Direct TezSign Backend</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezsigntutorialsautomatic-unlock-li">
   <a href="/tezsign/tutorials/automatic-unlock/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezsigntutorialsautomatic-unlock"><span class="">Automatic Unlock</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezsigntutorialstroubleshooting-li">
+  <a href="/tezsign/tutorials/troubleshooting/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezsigntutorialstroubleshooting"><span class="">Troubleshooting TezSign</span></a>
 </li>
   </ul>
 </li>
@@ -429,6 +437,7 @@
     <li><a href="#whats-new">What&rsquo;s New</a></li>
     <li><a href="#2026">2026</a>
       <ul>
+        <li><a href="#baker-signal-on-tezossystems">Baker Signal on Tezos.Systems</a></li>
         <li><a href="#documentation-added-remote-dal-recovery-guidance">Documentation: Added Remote DAL Recovery Guidance</a></li>
         <li><a href="#documentation-added-tezbake-release-branch-switching">Documentation: Added TezBake Release Branch Switching</a></li>
         <li><a href="#documentation-clarified-tezsign-dal-companion-alias-setup">Documentation: Clarified TezSign DAL Companion Alias Setup</a></li>
@@ -512,6 +521,9 @@
 <p>A reverse-chronological log of significant changes to Tez Capital tools, the Tezos protocol, and this documentation. Subscribe to <a href="https://t.me/tezcapital">Tez Capital on Telegram</a> or <a href="https://discord.gg/cVGMA4MaNM">Discord</a> to stay up to date.</p>
 <hr>
 <h2 id="2026">2026</h2>
+<h3 id="baker-signal-on-tezossystems">Baker Signal on Tezos.Systems</h3>
+<p>The new <a href="/getting-started/baker-signal/">Baker Signal guide</a> shows how to find a mainnet maintenance gap and check consensus and DAL participation, with examples by baker domain and address.</p>
+<hr>
 <h3 id="documentation-added-remote-dal-recovery-guidance">Documentation: Added Remote DAL Recovery Guidance</h3>
 <p><strong>What changed:</strong> Added <a href="/tezbake/tutorials/baking-with-dal/">Baking with DAL</a> as a focused DAL operations page and updated <a href="/tezbake/tutorials/troubleshooting/">TezBake Troubleshooting</a> with the remote DAL recovery flow after an L1 node rebootstrap.</p>
 <p>The new guidance starts with:</p>

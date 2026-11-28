@@ -29,7 +29,7 @@
 <meta itemprop="name" content="Back Up and Restore TezSign Data">
 <meta itemprop="description" content="Clone TezSign SD cards or copy the data folder for backups, recovery, and hardware migrations">
 
-<meta itemprop="wordCount" content="1687">
+<meta itemprop="wordCount" content="2373">
 <meta itemprop="keywords" content="" /><meta name="twitter:card" content="summary"/>
 <meta name="twitter:title" content="Back Up and Restore TezSign Data"/>
 <meta name="twitter:description" content="Clone TezSign SD cards or copy the data folder for backups, recovery, and hardware migrations"/>
@@ -126,6 +126,8 @@
   <a href="/getting-started/ledger-vs-tezsign/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-getting-startedledger-vs-tezsign"><span class="">Ledger vs TezSign</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-getting-startedhardware-requirements-li">
   <a href="/getting-started/hardware-requirements/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-getting-startedhardware-requirements"><span class="">Hardware Requirements</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-getting-startedbaker-signal-li">
+  <a href="/getting-started/baker-signal/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-getting-startedbaker-signal"><span class="">Baker Signal on Tezos.Systems</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-getting-startedglossary-li">
   <a href="/getting-started/glossary/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-getting-startedglossary"><span class="">Glossary</span></a>
 </li>
@@ -201,6 +203,8 @@
   <a href="/tezbake/reference/cmd/tezbake_node/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_node"><span class="">tezbake_node</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_octez-signer-li">
   <a href="/tezbake/reference/cmd/tezbake_octez-signer/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_octez-signer"><span class="">tezbake_octez-signer</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_pack-li">
+  <a href="/tezbake/reference/cmd/tezbake_pack/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_pack"><span class="">tezbake_pack</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_pay-li">
   <a href="/tezbake/reference/cmd/tezbake_pay/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_pay"><span class="">tezbake_pay</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_peak-li">
@@ -227,6 +231,8 @@
   <a href="/tezbake/reference/cmd/tezbake_stop/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_stop"><span class="">tezbake_stop</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_tezsign-li">
   <a href="/tezbake/reference/cmd/tezbake_tezsign/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_tezsign"><span class="">tezbake_tezsign</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_unpack-li">
+  <a href="/tezbake/reference/cmd/tezbake_unpack/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_unpack"><span class="">tezbake_unpack</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_update-dal-profiles-li">
   <a href="/tezbake/reference/cmd/tezbake_update-dal-profiles/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_update-dal-profiles"><span class="">tezbake_update-dal-profiles</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_upgrade-li">
@@ -261,6 +267,8 @@
   <a href="/tezsign/tutorials/direct-backend/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezsigntutorialsdirect-backend"><span class="">Direct TezSign Backend</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezsigntutorialsautomatic-unlock-li">
   <a href="/tezsign/tutorials/automatic-unlock/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezsigntutorialsautomatic-unlock"><span class="">Automatic Unlock</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezsigntutorialstroubleshooting-li">
+  <a href="/tezsign/tutorials/troubleshooting/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezsigntutorialstroubleshooting"><span class="">Troubleshooting TezSign</span></a>
 </li>
   </ul>
 </li>
@@ -430,7 +438,11 @@
     <li><a href="#choose-a-backup-method">Choose a Backup Method</a></li>
     <li><a href="#clone-the-whole-sd-card">Clone the Whole SD Card</a></li>
     <li><a href="#clone-by-making-an-image-first">Clone by Making an Image First</a></li>
-    <li><a href="#copy-the-datatezsign-folder">Copy the <code>data/tezsign</code> Folder</a></li>
+    <li><a href="#copy-the-datatezsign-folder">Copy the <code>data/tezsign</code> Folder</a>
+      <ul>
+        <li><a href="#key-files-and-signing-state">Key Files and Signing State</a></li>
+      </ul>
+    </li>
     <li><a href="#before-you-begin">Before You Begin</a></li>
     <li><a href="#find-the-data-partition">Find the <code>data</code> Partition</a></li>
     <li><a href="#back-up-the-tezsign-folder-with-a-gui">Back Up the <code>tezsign</code> Folder with a GUI</a></li>
@@ -573,12 +585,32 @@
 <p>Keep full-card images secure. They contain the TezSign <code>data</code> partition and therefore the encrypted signer keys.</p>
 <h2 id="copy-the-datatezsign-folder">Copy the <code>data/tezsign</code> Folder</h2>
 <p>Use this when you are moving keys and signer state to a freshly flashed TezSign card, especially when migrating to a newer TezSign image generation or hardware architecture.</p>
-<p>A current TezSign image has three partitions. On Linux, you should see partitions labeled <code>app</code>, <code>boot</code>, and <code>data</code>. The one you need is <code>data</code>.</p>
+<p>A current TezSign image has three partitions: <code>boot</code>, <code>app</code>, and <code>data</code>. Legacy cards may have four, such as <code>RPICFG</code>, <code>armbi_root</code>, <code>app</code>, and <code>data</code>. In both cases, copy from the partition labeled <code>data</code>; its partition number can differ. See <a href="/tezsign/tutorials/updating/#check-image-compatibility">Check Image Compatibility</a> before choosing an update method.</p>
 <p>Inside the <code>data</code> partition is a folder named <code>tezsign</code>:</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>data/
 </span></span><span style="display:flex;"><span>  tezsign/
 </span></span></code></pre></div><p>Copy the entire <code>tezsign</code> folder as one unit. Do not copy only individual files inside it.</p>
+<h3 id="key-files-and-signing-state">Key Files and Signing State</h3>
+<p>A typical backup contains:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>tezsign/
+</span></span><span style="display:flex;"><span>  keystore/
+</span></span><span style="display:flex;"><span>    master.json
+</span></span><span style="display:flex;"><span>    seed.bin
+</span></span><span style="display:flex;"><span>    keys/
+</span></span><span style="display:flex;"><span>      consensus/
+</span></span><span style="display:flex;"><span>        meta.json
+</span></span><span style="display:flex;"><span>        encrypted.bin
+</span></span><span style="display:flex;"><span>        level2.bin       # signing state, when present
+</span></span><span style="display:flex;"><span>      companion/
+</span></span><span style="display:flex;"><span>        meta.json
+</span></span><span style="display:flex;"><span>        encrypted.bin
+</span></span><span style="display:flex;"><span>        level2.bin       # signing state, when present
+</span></span><span style="display:flex;"><span>  gadget.log             # may be present; not a key backup
+</span></span></code></pre></div><p>Your device may use different key aliases. <code>master.json</code> and <code>seed.bin</code> alone are not a complete backup of the enrolled keys: preserve each alias&rsquo;s <code>meta.json</code> and <code>encrypted.bin</code> too. If those key files are missing and the original card is intact, copy the entire <code>tezsign</code> folder from it instead of assembling individual files or generating replacement keys.</p>
+<p><strong>A missing <code>level2.bin</code> is a different case.</strong> It holds per-key high-watermark (HWM) state, not the signing key. A backup taken before the keys were first unlocked or used may legitimately lack it. TezSign recreates missing state on unlock and advances it as the key signs. Its absence alone does not make the key backup unusable or require manual HWM recovery.</p>
+<p>Copy <code>level2.bin</code> when it exists as part of the whole folder. Recreating it does not recover the previous signing history, and a copied file is only current as of the backup. For a normal migration, keep the original signer offline and use only one active baker with these keys. If you want to set an explicit starting level during recovery, follow <a href="/tezsign/tutorials/high-watermark-recovery/">High-Watermark Recovery</a>. This is an optional extra precaution, not a prerequisite for every restore.</p>
 <h2 id="before-you-begin">Before You Begin</h2>
+<p>If this is your active mainnet signer, <a href="/getting-started/baker-signal/#plan-maintenance">check for a maintenance gap on Tezos.Systems</a> before removing its card. Include time to copy the data and bring signing back online.</p>
 <ul>
 <li>Stop baking with this TezSign device before removing its SD card.</li>
 <li>Disconnect the TezSign device from the baker machine.</li>
@@ -596,7 +628,7 @@
 </blockquote>
 <h2 id="find-the-data-partition">Find the <code>data</code> Partition</h2>
 <p>Insert the TezSign microSD card into the Linux computer.</p>
-<p>In a graphical file manager, the card may appear as several volumes. Look for the volume named <code>data</code>. Ignore the <code>app</code> and <code>boot</code> partitions for this procedure.</p>
+<p>In a graphical file manager, the card may appear as several volumes. Look for the volume named <code>data</code> on the intended SD card. Ignore the other partitions for this procedure.</p>
 <p>From the command line, you can identify the partition labels with:</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>lsblk -o NAME,LABEL,FSTYPE,SIZE,MOUNTPOINTS
 </span></span></code></pre></div><p>Find the row with <code>LABEL</code> set to <code>data</code>. If your desktop auto-mounted it, the mount point may look like <code>/media/$USER/data</code> or <code>/run/media/$USER/data</code>.</p>
@@ -608,27 +640,38 @@
 <li>Copy the whole <code>tezsign</code> folder to your backup location, or directly onto the <code>data</code> partition of another freshly flashed TezSign SD card.</li>
 <li>Safely eject or unmount the SD card before removing it.</li>
 </ol>
+<p>If the file manager reports permission errors or skips files, use the command-line method below. Do not treat a partially copied folder as a complete backup.</p>
 <p>If you are using the baker host as the backup computer, treat any copied folder on that host as temporary. Once you have restored it to backup TezSign-flashed SD card(s), delete the temporary copy from the baker.</p>
 <h2 id="back-up-the-tezsign-folder-without-a-gui">Back Up the <code>tezsign</code> Folder without a GUI</h2>
 <p>Use this method on a headless Linux host over SSH or on a server without a graphical file manager.</p>
 <p>Insert the TezSign SD card and identify the <code>data</code> partition:</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>lsblk -o NAME,LABEL,FSTYPE,SIZE,MOUNTPOINTS
-</span></span></code></pre></div><p>Create a mount point and mount the <code>data</code> partition. Replace <code>/dev/sdX3</code> with the actual partition device shown by <code>lsblk</code>:</p>
+</span></span></code></pre></div><p>Create a mount point and mount the <code>data</code> partition read-only for backup. Replace <code>/dev/sdX3</code> with the actual partition device labeled <code>data</code> in <code>lsblk</code>; on a legacy four-partition card it may be <code>/dev/sdX4</code>. If the desktop already mounted it, skip the mount commands and replace <code>/mnt/tezsign-data</code> in the commands below with its existing mount point.</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo mkdir -p /mnt/tezsign-data
-</span></span><span style="display:flex;"><span>sudo mount /dev/sdX3 /mnt/tezsign-data
+</span></span><span style="display:flex;"><span>sudo mount -o ro /dev/sdX3 /mnt/tezsign-data
 </span></span></code></pre></div><p>Create a temporary backup directory and copy the folder:</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mkdir -p <span style="color:#4e9a06">&#34;</span><span style="color:#000">$HOME</span><span style="color:#4e9a06">/tezsign-backups&#34;</span>
 </span></span><span style="display:flex;"><span>sudo rsync -aHAX --info<span style="color:#ce5c00;font-weight:bold">=</span>progress2 /mnt/tezsign-data/tezsign/ <span style="color:#4e9a06">&#34;</span><span style="color:#000">$HOME</span><span style="color:#4e9a06">/tezsign-backups/tezsign/&#34;</span>
 </span></span><span style="display:flex;"><span>sync
-</span></span></code></pre></div><p>For a portable archive, especially if you are storing the backup on a non-Linux filesystem, use this instead of the <code>rsync</code> copy:</p>
+</span></span></code></pre></div><p>Verify the copied backup with a checksum comparison before flashing or reusing the source card:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo rsync -aHAXnci --delete /mnt/tezsign-data/tezsign/ <span style="color:#4e9a06">&#34;</span><span style="color:#000">$HOME</span><span style="color:#4e9a06">/tezsign-backups/tezsign/&#34;</span>
+</span></span></code></pre></div><p>This is a dry run (<code>-n</code>); it does not change either copy. A successful comparison produces no output and exits without errors. Investigate any differences before proceeding.</p>
+<p>To check which files were copied without displaying their contents:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo find <span style="color:#4e9a06">&#34;</span><span style="color:#000">$HOME</span><span style="color:#4e9a06">/tezsign-backups/tezsign/keystore&#34;</span> -maxdepth <span style="color:#0000cf;font-weight:bold">3</span> -type f -printf <span style="color:#4e9a06">&#39;%P\n&#39;</span>
+</span></span></code></pre></div><p>Check that all expected key aliases have <code>meta.json</code> and <code>encrypted.bin</code>. Do not reject an otherwise complete backup solely because <code>level2.bin</code> is absent; see <a href="#key-files-and-signing-state">Key Files and Signing State</a>.</p>
+<p>For a portable archive, especially if you are storing the backup on a non-Linux filesystem, use this instead of the <code>rsync</code> copy:</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mkdir -p <span style="color:#4e9a06">&#34;</span><span style="color:#000">$HOME</span><span style="color:#4e9a06">/tezsign-backups&#34;</span>
 </span></span><span style="display:flex;"><span>sudo tar -C /mnt/tezsign-data -czf <span style="color:#4e9a06">&#34;</span><span style="color:#000">$HOME</span><span style="color:#4e9a06">/tezsign-backups/tezsign-</span><span style="color:#204a87;font-weight:bold">$(</span>date +%Y%m%d<span style="color:#204a87;font-weight:bold">)</span><span style="color:#4e9a06">.tar.gz&#34;</span> tezsign
 </span></span><span style="display:flex;"><span>sync
-</span></span></code></pre></div><p>Unmount the card before removing it:</p>
+</span></span></code></pre></div><p>Compare the archive against the source folder before unmounting it. Use the actual archive filename you created:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo tar -C /mnt/tezsign-data --compare --gzip --file <span style="color:#4e9a06">&#34;</span><span style="color:#000">$HOME</span><span style="color:#4e9a06">/tezsign-backups/tezsign-YYYYMMDD.tar.gz&#34;</span>
+</span></span></code></pre></div><p>Proceed only if the comparison exits successfully without reporting differences.</p>
+<p>Unmount the card before removing it:</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo umount /mnt/tezsign-data
 </span></span></code></pre></div><p>If you are using the baker host as the temporary backup location, delete this folder or archive from the baker after restoring it to your backup card(s).</p>
 <h2 id="restore-to-a-newly-flashed-card">Restore to a Newly Flashed Card</h2>
 <p>Flash the new TezSign image to a fresh SD card first. Then insert that card into the Linux computer and open or mount its <code>data</code> partition.</p>
+<p>An unused <code>data</code> partition may contain only <code>lost+found</code>; that is expected. Restore the folder at its root to produce <code>data/tezsign/keystore</code>, not <code>data/tezsign/tezsign/keystore</code>. You do not need to initialize a new master store or create new keys to restore existing ones.</p>
 <p>If you are using a GUI, open the new card&rsquo;s <code>data</code> partition and copy the backed-up <code>tezsign</code> folder into it.</p>
 <p>If you are using the command line, mount the new card&rsquo;s <code>data</code> partition first. Replace <code>/dev/sdX3</code> with the actual new-card <code>data</code> partition shown by <code>lsblk</code>:</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo mkdir -p /mnt/tezsign-data
@@ -636,36 +679,42 @@
 </span></span></code></pre></div><p>If you backed up the folder directly, restore it:</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo rsync -aHAX --delete <span style="color:#4e9a06">&#34;</span><span style="color:#000">$HOME</span><span style="color:#4e9a06">/tezsign-backups/tezsign/&#34;</span> /mnt/tezsign-data/tezsign/
 </span></span><span style="display:flex;"><span>sync
-</span></span></code></pre></div><p>If you backed up a <code>.tar.gz</code> archive:</p>
+</span></span></code></pre></div><p>Verify the restored copy while the card is still mounted:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo rsync -aHAXnci --delete <span style="color:#4e9a06">&#34;</span><span style="color:#000">$HOME</span><span style="color:#4e9a06">/tezsign-backups/tezsign/&#34;</span> /mnt/tezsign-data/tezsign/
+</span></span></code></pre></div><p>The comparison must exit successfully without differences. These filesystem checks can be completed without booting the spare or connecting it to a baker.</p>
+<p>If you backed up a <code>.tar.gz</code> archive:</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo rm -rf /mnt/tezsign-data/tezsign
 </span></span><span style="display:flex;"><span>sudo tar -C /mnt/tezsign-data -xzf <span style="color:#4e9a06">&#34;</span><span style="color:#000">$HOME</span><span style="color:#4e9a06">/tezsign-backups/tezsign-YYYYMMDD.tar.gz&#34;</span>
 </span></span><span style="display:flex;"><span>sync
 </span></span></code></pre></div><p>Replace <code>tezsign-YYYYMMDD.tar.gz</code> with your actual backup file name.</p>
+<p>For an archive restore, compare it with the mounted destination before proceeding:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo tar -C /mnt/tezsign-data --compare --gzip --file <span style="color:#4e9a06">&#34;</span><span style="color:#000">$HOME</span><span style="color:#4e9a06">/tezsign-backups/tezsign-YYYYMMDD.tar.gz&#34;</span>
+</span></span></code></pre></div><p>Proceed only if the comparison exits successfully without differences.</p>
 <p>When the restore is complete, safely eject or unmount the SD card before removing it:</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo umount /mnt/tezsign-data
 </span></span></code></pre></div><p>Repeat this restore for each backup card you want ready.</p>
 <h2 id="verify-after-restore">Verify After Restore</h2>
 <ol>
-<li>Insert the restored SD card into the TezSign device.</li>
-<li>Make sure the original TezSign device or original SD card is not also connected.</li>
-<li>Connect the restored device to the baker machine.</li>
-<li>Check that TezBake sees the device:</li>
+<li>Stop the baker and signer services on the test/restore host with <code>tezbake stop</code> and confirm they are stopped with <code>tezbake info</code>. Keep other bakers using these keys stopped too.</li>
+<li>Disconnect the original signer and keep its card offline. Do not have an automatic-unlock service running during this controlled check.</li>
+<li>Insert the restored card into the TezSign device and connect it to the test/restore host.</li>
+<li>Check the image and key identities:</li>
 </ol>
-<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>tezbake tezsign status
-</span></span></code></pre></div><p>Unlock the restored keys:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>tezbake tezsign version
+</span></span><span style="display:flex;"><span>tezbake tezsign status
+</span></span></code></pre></div><p>Confirm the expected aliases and public addresses, then unlock the restored keys with the existing password:</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>tezbake tezsign unlock
-</span></span></code></pre></div><p>Then verify the baker and DAL status:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>tezbake info
+</span></span><span style="display:flex;"><span>tezbake tezsign status --full
+</span></span></code></pre></div><p>Both signing keys should show <code>UNLOCKED</code>. HWM counters are meaningful after unlock; zeros in a locked-key status report do not establish that the stored state was lost. A restored backup without HWM state can show zeros after unlock until it signs or you choose to set a level.</p>
+<p>If you want to set a level manually, do it now using <a href="/tezsign/tutorials/high-watermark-recovery/">High-Watermark Recovery</a>, while baking remains stopped.</p>
+<p>For a spare-card test only, disconnect and store the spare offline after verification. For an actual switch, start the baker with only the restored signer connected:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>tezbake start
+</span></span><span style="display:flex;"><span>tezbake info --signer
+</span></span><span style="display:flex;"><span>tezbake info
 </span></span><span style="display:flex;"><span>tezbake info --dal
-</span></span></code></pre></div><h2 id="optional-set-high-watermark-levels">Optional: Set High-Watermark Levels</h2>
-<p>For extra safety during failover, recovery, or migration, you can set the TezSign high-watermark level before the restored card signs again.</p>
-<p>Use the current chain level, or the current level plus a small safety margin such as <code>+10</code> during failover:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>tezbake tezsign advanced set-level consensus &lt;level&gt;
-</span></span><span style="display:flex;"><span>tezbake tezsign advanced set-level companion &lt;level&gt;
-</span></span></code></pre></div><p>Run the command for each TezSign key alias that signs for the baker. The common aliases are <code>consensus</code> and <code>companion</code>; if you used different TezSign device aliases, replace them. These are the TezSign device key aliases, not necessarily the local Octez aliases loaded by the baker.</p>
-<blockquote>
-<p><strong>⚠️ WARNING:</strong> Do not lower a high-watermark level casually. Only change it when you are intentionally preparing a restored, migrated, or backup TezSign card to resume baking safely.</p>
-</blockquote>
+</span></span></code></pre></div><p>Check for successful signing in the signer/baker logs and resumed attestations. Detection and unlock alone do not prove that baking has resumed. Once either card signs again, the other card&rsquo;s saved HWM may be older; never run both copies together.</p>
+<h2 id="optional-set-high-watermark-levels">Optional: Set High-Watermark Levels</h2>
+<p>Manual HWM setting is optional for an ordinary restore. Use the ordered <a href="/tezsign/tutorials/high-watermark-recovery/">High-Watermark Recovery</a> procedure when you choose this extra precaution. It covers stopping signing, unlocking, obtaining a fresh chain level, selecting a level above the existing counters, and verifying the result before restart.</p>
 <h2 id="safety-notes">Safety Notes</h2>
 <ul>
 <li>Treat the backup as sensitive signing material, even though the TezSign keys are protected by your master password.</li>

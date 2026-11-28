@@ -29,7 +29,7 @@
 <meta itemprop="name" content="Troubleshooting">
 <meta itemprop="description" content="Common TezBake issues and solutions for installation errors and runtime problems">
 
-<meta itemprop="wordCount" content="1479">
+<meta itemprop="wordCount" content="1631">
 <meta itemprop="keywords" content="" /><meta name="twitter:card" content="summary"/>
 <meta name="twitter:title" content="Troubleshooting"/>
 <meta name="twitter:description" content="Common TezBake issues and solutions for installation errors and runtime problems"/>
@@ -126,6 +126,8 @@
   <a href="/getting-started/ledger-vs-tezsign/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-getting-startedledger-vs-tezsign"><span class="">Ledger vs TezSign</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-getting-startedhardware-requirements-li">
   <a href="/getting-started/hardware-requirements/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-getting-startedhardware-requirements"><span class="">Hardware Requirements</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-getting-startedbaker-signal-li">
+  <a href="/getting-started/baker-signal/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-getting-startedbaker-signal"><span class="">Baker Signal on Tezos.Systems</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-getting-startedglossary-li">
   <a href="/getting-started/glossary/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-getting-startedglossary"><span class="">Glossary</span></a>
 </li>
@@ -201,6 +203,8 @@
   <a href="/tezbake/reference/cmd/tezbake_node/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_node"><span class="">tezbake_node</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_octez-signer-li">
   <a href="/tezbake/reference/cmd/tezbake_octez-signer/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_octez-signer"><span class="">tezbake_octez-signer</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_pack-li">
+  <a href="/tezbake/reference/cmd/tezbake_pack/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_pack"><span class="">tezbake_pack</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_pay-li">
   <a href="/tezbake/reference/cmd/tezbake_pay/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_pay"><span class="">tezbake_pay</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_peak-li">
@@ -227,6 +231,8 @@
   <a href="/tezbake/reference/cmd/tezbake_stop/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_stop"><span class="">tezbake_stop</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_tezsign-li">
   <a href="/tezbake/reference/cmd/tezbake_tezsign/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_tezsign"><span class="">tezbake_tezsign</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_unpack-li">
+  <a href="/tezbake/reference/cmd/tezbake_unpack/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_unpack"><span class="">tezbake_unpack</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_update-dal-profiles-li">
   <a href="/tezbake/reference/cmd/tezbake_update-dal-profiles/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_update-dal-profiles"><span class="">tezbake_update-dal-profiles</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_upgrade-li">
@@ -261,6 +267,8 @@
   <a href="/tezsign/tutorials/direct-backend/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezsigntutorialsdirect-backend"><span class="">Direct TezSign Backend</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezsigntutorialsautomatic-unlock-li">
   <a href="/tezsign/tutorials/automatic-unlock/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezsigntutorialsautomatic-unlock"><span class="">Automatic Unlock</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezsigntutorialstroubleshooting-li">
+  <a href="/tezsign/tutorials/troubleshooting/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezsigntutorialstroubleshooting"><span class="">Troubleshooting TezSign</span></a>
 </li>
   </ul>
 </li>
@@ -441,6 +449,7 @@
         <li><a href="#update-eli-lua-interpreter">Update eli (Lua Interpreter)</a></li>
         <li><a href="#shell-path-issues-after-update">Shell Path Issues After Update</a></li>
         <li><a href="#tezsign-usb-issues">TezSign USB Issues</a></li>
+        <li><a href="#tezsign-not-detected-after-signer-upgrade">TezSign Not Detected After Signer Upgrade</a></li>
       </ul>
     </li>
     <li><a href="#dal-troubleshooting">DAL Troubleshooting</a>
@@ -556,6 +565,10 @@
 <td><a href="#tezsign-usb-issues">TezSign USB Issues</a></td>
 </tr>
 <tr>
+<td>TezSign <code>vendor probe failed</code> / not detected after signer upgrade</td>
+<td><a href="#tezsign-not-detected-after-signer-upgrade">TezSign Not Detected After Signer Upgrade</a></td>
+</tr>
+<tr>
 <td>DAL not attesting / no peers</td>
 <td><a href="#dal-troubleshooting">DAL Troubleshooting</a></td>
 </tr>
@@ -640,9 +653,13 @@
 <div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#204a87">hash</span> -r
 </span></span></code></pre></div><p>This is needed because tezbake moved to <code>/usr/local/bin/tezbake</code>.</p>
 <h3 id="tezsign-usb-issues">TezSign USB Issues</h3>
-<p>If your TezSign device becomes unresponsive or you see timeout errors, try resetting the USB port before rebooting the machine:</p>
+<p>Start with <a href="/tezsign/tutorials/troubleshooting/">Troubleshooting TezSign</a> to collect versions and recent logs. In particular, <code>vendor probe failed</code> or <code>bad reply (iface) n=0</code> after an upgrade can indicate a host/gadget compatibility problem; resetting USB will not update the gadget image.</p>
+<p>If the versions are compatible and the device is unresponsive, a USB port reset may help during maintenance:</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>tezbake tezsign advanced usb-port-reset
-</span></span></code></pre></div><p>This often recovers the device without requiring a full system restart.</p>
+</span></span></code></pre></div><p>This interrupts signing. For cable, power, hub, and controller checks, see <a href="/tezsign/tutorials/usb-power-reliability/">USB and Power Reliability</a>.</p>
+<h3 id="tezsign-not-detected-after-signer-upgrade">TezSign Not Detected After Signer Upgrade</h3>
+<p><code>xtz.signer</code> 25.2.1 and newer requires TezSign <code>release-202610041210</code> or newer. If detection fails after a signer upgrade, check the gadget image version before assuming a USB or hardware fault. A disconnected status alone does not prove that the image is too old.</p>
+<p>Follow <a href="/tezsign/tutorials/troubleshooting/#host-and-gadget-compatibility">Host and Gadget Compatibility</a> to identify both components. If the gadget image is older, update it using <a href="/tezsign/tutorials/updating/">Updating</a>; if it is already compatible, continue with the version and USB diagnostics.</p>
 <hr>
 <h2 id="dal-troubleshooting">DAL Troubleshooting</h2>
 <p>The Data Availability Layer (DAL) accounts for ~10% of baking rewards. If your DAL isn&rsquo;t working properly, you&rsquo;re missing out on income.</p>
@@ -695,9 +712,8 @@
 <div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>curl http://127.0.0.1:8732/version
 </span></span><span style="display:flex;"><span>curl http://127.0.0.1:8732/chains/main/blocks/head/header
 </span></span></code></pre></div></blockquote>
-<p>After DAL is operational again, check your baker externally at:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>https://tezos.systems/YOUR_TEZOS_DOMAIN_OR_ADDRESS
-</span></span></code></pre></div><p>For the focused DAL page, see <a href="/tezbake/tutorials/baking-with-dal/">Baking with DAL</a>.</p>
+<p>After recovery, <a href="/getting-started/baker-signal/#check-attestation-and-dal">open Baker Signal on Tezos.Systems</a> and watch the DAL card as new slots become eligible. The attested count shows whether the network is seeing your baker’s DAL attestations.</p>
+<p>For the focused DAL page, see <a href="/tezbake/tutorials/baking-with-dal/">Baking with DAL</a>.</p>
 <h3 id="missing-tz4-consensus-or-companion-alias">Missing tz4 Consensus or Companion Alias</h3>
 <p><strong>Symptoms:</strong> The baker log says a tz4 consensus key &ldquo;has not been provided to the baker&rdquo; and warns that the baker can only issue attestations without DAL content.</p>
 <p><strong>Root cause:</strong> The keys may exist and be unlocked in TezSign, but one of the required aliases is not being loaded by the baker. This is different from a locked TezSign key.</p>

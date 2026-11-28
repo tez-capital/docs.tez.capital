@@ -29,7 +29,7 @@
 <meta itemprop="name" content="Updating">
 <meta itemprop="description" content="How to update TezSign firmware and application">
 
-<meta itemprop="wordCount" content="391">
+<meta itemprop="wordCount" content="1084">
 <meta itemprop="keywords" content="" /><meta name="twitter:card" content="summary"/>
 <meta name="twitter:title" content="Updating"/>
 <meta name="twitter:description" content="How to update TezSign firmware and application"/>
@@ -126,6 +126,8 @@
   <a href="/getting-started/ledger-vs-tezsign/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-getting-startedledger-vs-tezsign"><span class="">Ledger vs TezSign</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-getting-startedhardware-requirements-li">
   <a href="/getting-started/hardware-requirements/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-getting-startedhardware-requirements"><span class="">Hardware Requirements</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-getting-startedbaker-signal-li">
+  <a href="/getting-started/baker-signal/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-getting-startedbaker-signal"><span class="">Baker Signal on Tezos.Systems</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-getting-startedglossary-li">
   <a href="/getting-started/glossary/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-getting-startedglossary"><span class="">Glossary</span></a>
 </li>
@@ -201,6 +203,8 @@
   <a href="/tezbake/reference/cmd/tezbake_node/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_node"><span class="">tezbake_node</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_octez-signer-li">
   <a href="/tezbake/reference/cmd/tezbake_octez-signer/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_octez-signer"><span class="">tezbake_octez-signer</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_pack-li">
+  <a href="/tezbake/reference/cmd/tezbake_pack/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_pack"><span class="">tezbake_pack</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_pay-li">
   <a href="/tezbake/reference/cmd/tezbake_pay/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_pay"><span class="">tezbake_pay</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_peak-li">
@@ -227,6 +231,8 @@
   <a href="/tezbake/reference/cmd/tezbake_stop/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_stop"><span class="">tezbake_stop</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_tezsign-li">
   <a href="/tezbake/reference/cmd/tezbake_tezsign/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_tezsign"><span class="">tezbake_tezsign</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_unpack-li">
+  <a href="/tezbake/reference/cmd/tezbake_unpack/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_unpack"><span class="">tezbake_unpack</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_update-dal-profiles-li">
   <a href="/tezbake/reference/cmd/tezbake_update-dal-profiles/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_update-dal-profiles"><span class="">tezbake_update-dal-profiles</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_upgrade-li">
@@ -261,6 +267,8 @@
   <a href="/tezsign/tutorials/direct-backend/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezsigntutorialsdirect-backend"><span class="">Direct TezSign Backend</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezsigntutorialsautomatic-unlock-li">
   <a href="/tezsign/tutorials/automatic-unlock/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezsigntutorialsautomatic-unlock"><span class="">Automatic Unlock</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezsigntutorialstroubleshooting-li">
+  <a href="/tezsign/tutorials/troubleshooting/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezsigntutorialstroubleshooting"><span class="">Troubleshooting TezSign</span></a>
 </li>
   </ul>
 </li>
@@ -428,7 +436,10 @@
   <ul>
     <li><a href="#keeping-tezsign-up-to-date">Keeping TezSign Up-to-Date</a>
       <ul>
+        <li><a href="#check-image-compatibility">Check Image Compatibility</a></li>
+        <li><a href="#migrate-a-legacy-card">Migrate a Legacy Card</a></li>
         <li><a href="#update-procedure">Update Procedure</a></li>
+        <li><a href="#troubleshooting">Troubleshooting</a></li>
       </ul>
     </li>
     <li><a href="#related-guides">Related Guides</a></li>
@@ -499,31 +510,75 @@
 <p>The <code>tezsign_updater</code> is currently experimental. Before updating or reflashing, <strong>back up the <code>data/tezsign</code> folder</strong> with <a href="/tezsign/tutorials/back-up-and-restore-data/">Back Up and Restore TezSign Data</a>.</p>
 <p>macOS does not mount the TezSign <code>data</code> partition correctly. Use Linux to make this backup.</p>
 </blockquote>
-<blockquote>
-<p><strong>ℹ️ INFO: Image Compatibility</strong></p>
-<p>This update process <strong>only works if you are using an image from 21.11.2025 or newer</strong>.</p>
-<p><strong>If you are using an older image:</strong></p>
+<p>If you are recovering from a failure after a signer upgrade, first check <a href="/tezsign/tutorials/troubleshooting/#host-and-gadget-compatibility">Host and Gadget Compatibility</a>. The host executable and SD-card image are separate components; <code>tezbake tezsign version</code> reports the gadget image. Update an incompatible older gadget before installing a newer host.</p>
+<p>Before taking an active mainnet signer offline, <a href="/getting-started/baker-signal/#plan-maintenance">check your baker’s maintenance gap on Tezos.Systems</a>. Include time to reconnect and unlock the signer.</p>
+<h3 id="check-image-compatibility">Check Image Compatibility</h3>
+<p><strong>Check the SD card&rsquo;s partition layout before choosing an update method. The image date alone does not establish updater compatibility.</strong></p>
+<p>After stopping baking, powering off TezSign, and inserting its SD card into a Linux computer, inspect the card with:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>lsblk -o NAME,TYPE,SIZE,MODEL,LABEL,FSTYPE,MOUNTPOINTS
+</span></span></code></pre></div><p>Identify the whole SD card by its size and partitions. A whole disk is named something like <code>/dev/sdc</code> or <code>/dev/mmcblk0</code>; <code>/dev/sdc1</code> and <code>/dev/mmcblk0p1</code> are individual partitions.</p>
+<table>
+<thead>
+<tr>
+<th>Card layout</th>
+<th>Update method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Three partitions: <code>boot</code>, <code>app</code>, <code>data</code></td>
+<td>Candidate for the current updater. It must also pass the file and image-compatibility checks described below.</td>
+</tr>
+<tr>
+<td>Four partitions, such as <code>RPICFG</code>, <code>armbi_root</code>, <code>app</code>, <code>data</code></td>
+<td>Legacy layout rejected by the current updater&rsquo;s automatic detection. Use <a href="#migrate-a-legacy-card">Migrate a Legacy Card</a>.</td>
+</tr>
+<tr>
+<td>Missing labels, unexpected partitions, or unreadable filesystems</td>
+<td>Confirm that you selected the correct card and diagnose the problem before writing to it. See <a href="#troubleshooting">Troubleshooting</a>.</td>
+</tr>
+</tbody>
+</table>
+<p>The current updater&rsquo;s detection requires exactly three non-empty partitions, an <code>app</code> filesystem containing <code>/tezsign</code>, and a <code>data</code> filesystem. Automatic image download also needs a supported <code>/.image-flavour</code> value in <code>app</code>. Before copying, the updater checks that the source image and destination have matching boot/app partition sizes and rootfs layout. <strong>Three partitions alone do not guarantee a successful update.</strong></p>
+<p>For example, this is a legacy card, even if its reported version is January 18, 2026:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>sdc      7.4G
+</span></span><span style="display:flex;"><span>├─sdc1   128M RPICFG     vfat
+</span></span><span style="display:flex;"><span>├─sdc2   1.1G armbi_root ext4
+</span></span><span style="display:flex;"><span>├─sdc3    64M app        ext4
+</span></span><span style="display:flex;"><span>└─sdc4   128M data       ext4
+</span></span></code></pre></div><blockquote>
+<p><strong>ℹ️ INFO: Layout History</strong></p>
+<p>The three-partition image design was merged on April 19, 2026 in <a href="https://github.com/tez-capital/tezsign/pull/29">TezSign PR #29</a>. The first published release containing that design is <a href="https://github.com/tez-capital/tezsign/releases/tag/release-202604282229">release-202604282229 (April 28, 2026)</a>. Use the actual card layout and updater checks to choose the update method.</p>
+</blockquote>
+<h3 id="migrate-a-legacy-card">Migrate a Legacy Card</h3>
+<p>The current updater does not convert a legacy four-partition card to the new three-partition image layout.</p>
 <ol>
-<li>Back up the whole <code>tezsign</code> folder from the <code>data</code> partition.</li>
-<li>Re-flash the SD card with the latest full image.</li>
-<li>Copy the backed-up <code>tezsign</code> folder into the <code>data</code> partition on the new card. This is required due to a one-time layout change.</li>
+<li>Stop baking with this signer, disconnect it, and power it off before removing the SD card.</li>
+<li>On Linux, <a href="/tezsign/tutorials/back-up-and-restore-data/">back up the entire <code>tezsign</code> folder from the <code>data</code> partition</a>. Verify the backup before flashing anything. On the legacy card shown above, <code>data</code> is <code>/dev/sdc4</code>, not <code>/dev/sdc3</code>.</li>
+<li><a href="/tezsign/tutorials/hardware-and-flashing/#flash-the-tezsign-image">Flash the latest full image for your board</a>, preferably to a fresh SD card so the original remains intact until the replacement is verified.</li>
+<li><a href="/tezsign/tutorials/back-up-and-restore-data/#restore-to-a-newly-flashed-card">Restore the backed-up folder</a> to <code>data/tezsign</code> on the new card. Copy the whole folder to preserve the keys and signer state.</li>
+<li>Follow <a href="/tezsign/tutorials/back-up-and-restore-data/#verify-after-restore">Verify After Restore</a>. A missing <code>level2.bin</code> alone does not invalidate the restored keys or require manual HWM setting; see <a href="/tezsign/tutorials/high-watermark-recovery/">High-Watermark Recovery</a> for the optional procedure. Keep the original card offline; never run two copies with the same keys at the same time.</li>
 </ol>
-<p>Do not use a full-card clone as the migration method for this case. Cloning preserves the old TezSign image generation; it does not move the card onto the new image.</p>
+<p>A full-card clone preserves the old image and partition layout, so it cannot perform this migration. Do not delete partitions or bypass the updater&rsquo;s layout checks to try to convert the card in place.</p>
+<blockquote>
+<p><strong>⚠️ WARNING: Signer Compatibility</strong></p>
+<p><code>xtz.signer</code> <strong>25.2.1 and newer requires TezSign <code>release-202610041210</code> or newer</strong>. Update TezSign before upgrading the signer to 25.2.1 or later, or the signer may have trouble detecting the device.</p>
 </blockquote>
 <h3 id="update-procedure">Update Procedure</h3>
+<p>Use this procedure only after confirming that the card has a compatible layout and backing up <code>data/tezsign</code>.</p>
 <ol>
 <li>
-<p><strong>Stop the device:</strong> Disconnect the TezSign device from the baker machine. If you use external power, power it off.</p>
+<p><strong>Stop the device:</strong> Stop baking with this signer, disconnect the TezSign device from the baker machine, and power it off, including any external power supply.</p>
 </li>
 <li>
 <p><strong>Remove SD Card:</strong> Eject the SD card from the device.</p>
 </li>
 <li>
-<p><strong>Connect to Manager:</strong> Insert the SD card into the reader on your manager machine.</p>
+<p><strong>Connect to Manager:</strong> Insert the SD card into the reader on your Linux manager machine.</p>
 </li>
 <li>
 <p><strong>Download Updater:</strong>
-If you do not have it already, download the <code>tezsign_updater</code> from the <a href="https://github.com/tez-capital/tezsign/releases">GitHub Releases page</a>.</p>
+Download the current <code>tezsign_updater</code> for your Linux manager&rsquo;s CPU architecture from the <a href="https://github.com/tez-capital/tezsign/releases">GitHub Releases page</a>.</p>
 <p><em>Example command format to download and make executable. Replace <code>&lt;release-tag&gt;</code> and the asset name with the current release from GitHub:</em></p>
 </li>
 </ol>
@@ -539,21 +594,26 @@ Execute the updater tool. It will automatically scan for viable SD cards, check 
 <ol start="6">
 <li>
 <p><strong>Select SD Card:</strong>
-Choose the SD card you wish to flash from the available list. The tool will indicate <strong>OK</strong> for devices that match the TezSign layout.</p>
+Check the disk path, size, and model against <code>lsblk</code>, then choose the intended SD card. The tool will indicate <strong>OK</strong> for devices that pass its detection checks. Selecting the card starts the automatic image download and update flow.</p>
 </li>
 <li>
-<p><strong>Choose Update Type:</strong>
-Select the kind of update you wish to perform:</p>
-<ul>
-<li><strong>Full:</strong> Updates all partitions except the data partition. <em>(Slower)</em></li>
-<li><strong>App:</strong> Updates only the TezSign application. <em>(Fast)</em></li>
-</ul>
+<p><strong>Wait for the Full Update:</strong>
+The current updater performs a <strong>full</strong> update automatically; there is no <strong>App</strong> update choice. On a compatible three-partition card, it updates <code>boot</code> and <code>app</code> while preserving <code>data</code>. Wait for the success message before removing the card.</p>
 </li>
 <li>
 <p><strong>Finish:</strong>
-Once the update is complete, remove the SD card from your manager machine, insert it back into your TezSign device, and reconnect it to the baker machine.</p>
+Safely eject the SD card from your manager machine, insert it back into your TezSign device, and reconnect it to the baker machine. Check <code>tezbake tezsign status</code>, unlock the keys as usual, and verify the signer and baker status before considering the update complete.</p>
 </li>
 </ol>
+<h3 id="troubleshooting">Troubleshooting</h3>
+<p><strong><code>device does not match TezSign layout</code></strong> means the selected disk failed the updater&rsquo;s detection checks. It does not by itself mean the card is damaged.</p>
+<ul>
+<li>If <code>lsblk</code> shows four partitions like the example above, use <a href="#migrate-a-legacy-card">Migrate a Legacy Card</a>.</li>
+<li>If it shows three partitions, confirm the disk identity, the <code>app</code> and <code>data</code> labels, and that the <code>app</code> filesystem is readable and contains <code>/tezsign</code>. Partition count alone is insufficient.</li>
+<li>If automatic image detection fails because <code>/.image-flavour</code> is missing or unsupported, confirm the board model and use the backup, fresh-image, and restore procedure above. Do not guess or edit the flavour marker to force an update.</li>
+<li>If the updater reports a boot/app partition size mismatch or a rootfs presence mismatch, the source image and card layout are incompatible. Use the migration procedure with the correct image for your board.</li>
+</ul>
+<p>If the layout is unclear, contact the team with the updater error and <code>lsblk</code> output before flashing. Do not share the contents of <code>data/tezsign</code>.</p>
 <hr>
 <h2 id="related-guides">Related Guides</h2>
 <ul>

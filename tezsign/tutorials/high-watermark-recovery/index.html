@@ -19,20 +19,20 @@
 <link rel="icon" type="image/png" href="/favicons/android-192x192.png" sizes="192x192">
 
 <title>High-Watermark Recovery | docs.tez.capital</title>
-<meta name="description" content="Set TezSign high-watermark levels during failover, restore, and migration">
+<meta name="description" content="Understand missing HWM files and optionally set TezSign levels during recovery">
 <meta property="og:title" content="High-Watermark Recovery" />
-<meta property="og:description" content="Set TezSign high-watermark levels during failover, restore, and migration" />
+<meta property="og:description" content="Understand missing HWM files and optionally set TezSign levels during recovery" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="/tezsign/tutorials/high-watermark-recovery/" /><meta property="article:section" content="tezsign" />
 
 
 <meta itemprop="name" content="High-Watermark Recovery">
-<meta itemprop="description" content="Set TezSign high-watermark levels during failover, restore, and migration">
+<meta itemprop="description" content="Understand missing HWM files and optionally set TezSign levels during recovery">
 
-<meta itemprop="wordCount" content="249">
+<meta itemprop="wordCount" content="787">
 <meta itemprop="keywords" content="" /><meta name="twitter:card" content="summary"/>
 <meta name="twitter:title" content="High-Watermark Recovery"/>
-<meta name="twitter:description" content="Set TezSign high-watermark levels during failover, restore, and migration"/>
+<meta name="twitter:description" content="Understand missing HWM files and optionally set TezSign levels during recovery"/>
 
 
 
@@ -126,6 +126,8 @@
   <a href="/getting-started/ledger-vs-tezsign/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-getting-startedledger-vs-tezsign"><span class="">Ledger vs TezSign</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-getting-startedhardware-requirements-li">
   <a href="/getting-started/hardware-requirements/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-getting-startedhardware-requirements"><span class="">Hardware Requirements</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-getting-startedbaker-signal-li">
+  <a href="/getting-started/baker-signal/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-getting-startedbaker-signal"><span class="">Baker Signal on Tezos.Systems</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-getting-startedglossary-li">
   <a href="/getting-started/glossary/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-getting-startedglossary"><span class="">Glossary</span></a>
 </li>
@@ -201,6 +203,8 @@
   <a href="/tezbake/reference/cmd/tezbake_node/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_node"><span class="">tezbake_node</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_octez-signer-li">
   <a href="/tezbake/reference/cmd/tezbake_octez-signer/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_octez-signer"><span class="">tezbake_octez-signer</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_pack-li">
+  <a href="/tezbake/reference/cmd/tezbake_pack/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_pack"><span class="">tezbake_pack</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_pay-li">
   <a href="/tezbake/reference/cmd/tezbake_pay/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_pay"><span class="">tezbake_pay</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_peak-li">
@@ -227,6 +231,8 @@
   <a href="/tezbake/reference/cmd/tezbake_stop/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_stop"><span class="">tezbake_stop</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_tezsign-li">
   <a href="/tezbake/reference/cmd/tezbake_tezsign/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_tezsign"><span class="">tezbake_tezsign</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_unpack-li">
+  <a href="/tezbake/reference/cmd/tezbake_unpack/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_unpack"><span class="">tezbake_unpack</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_update-dal-profiles-li">
   <a href="/tezbake/reference/cmd/tezbake_update-dal-profiles/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezbakereferencecmdtezbake_update-dal-profiles"><span class="">tezbake_update-dal-profiles</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezbakereferencecmdtezbake_upgrade-li">
@@ -261,6 +267,8 @@
   <a href="/tezsign/tutorials/direct-backend/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezsigntutorialsdirect-backend"><span class="">Direct TezSign Backend</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezsigntutorialsautomatic-unlock-li">
   <a href="/tezsign/tutorials/automatic-unlock/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezsigntutorialsautomatic-unlock"><span class="">Automatic Unlock</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-tezsigntutorialstroubleshooting-li">
+  <a href="/tezsign/tutorials/troubleshooting/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-tezsigntutorialstroubleshooting"><span class="">Troubleshooting TezSign</span></a>
 </li>
   </ul>
 </li>
@@ -427,7 +435,15 @@
         <nav id="TableOfContents">
   <ul>
     <li><a href="#when-to-use-this">When to Use This</a></li>
-    <li><a href="#set-levels-for-each-signing-alias">Set Levels for Each Signing Alias</a></li>
+    <li><a href="#set-levels-for-each-signing-alias">Set Levels for Each Signing Alias</a>
+      <ul>
+        <li><a href="#1-stop-signing-and-isolate-the-original">1. Stop Signing and Isolate the Original</a></li>
+        <li><a href="#2-unlock-and-inspect-the-keys">2. Unlock and Inspect the Keys</a></li>
+        <li><a href="#3-choose-a-fresh-target-level">3. Choose a Fresh Target Level</a></li>
+        <li><a href="#4-set-and-verify-each-alias">4. Set and Verify Each Alias</a></li>
+        <li><a href="#5-resume-or-store-the-spare">5. Resume or Store the Spare</a></li>
+      </ul>
+    </li>
     <li><a href="#failover-example">Failover Example</a></li>
     <li><a href="#related-guides">Related Guides</a></li>
   </ul>
@@ -492,19 +508,46 @@
 		
 	</header>    
 	<h2 id="when-to-use-this">When to Use This</h2>
-<p>Use this during TezSign failover, SD-card restore, or migration when a backup TezSign card may resume signing for an active baker.</p>
-<p>The high watermark (HWM) prevents a signer from signing at or below a level it has already signed. Setting it correctly reduces the risk of accidental double signing during recovery.</p>
+<p>Use this to understand missing or stale high-watermark (HWM) state, or when you choose to set an explicit starting level during failover, SD-card restore, or migration.</p>
+<p><strong>You do not need to preserve <code>level2.bin</code> or manually set HWM for every normal migration.</strong> Restore the whole <code>tezsign</code> folder, keep the original signer offline, and use one active baker with these keys. TezSign recreates missing HWM state on unlock and advances it with subsequent signatures. A backup made before first use can legitimately lack this file.</p>
+<p>HWM records a separate level and round for blocks, preattestations, and attestations. TezSign rejects a request whose level/round does not advance that signing kind&rsquo;s watermark. The file is persisted state, but it is not a key file or a requirement for restoring the existing key identity.</p>
+<p>Recreated state starts without the previous signing history. Copy existing state as part of the whole-folder backup when available; do not delete it to fix a signing error. A spare&rsquo;s state becomes stale if the original signs after the backup was made. Manually advancing HWM is an optional extra precaution before switching to that spare.</p>
+<blockquote>
+<p><strong>🚨 CRITICAL:</strong> Only one baker may use these signing keys at a time. HWM settings do not coordinate two devices and do not make concurrent operation safe. Confirm the original cannot sign before starting the replacement; waiting a fixed number of blocks is not a substitute.</p>
+</blockquote>
 <h2 id="set-levels-for-each-signing-alias">Set Levels for Each Signing Alias</h2>
-<p>Use the current chain level, or current level plus a small safety margin such as <code>+10</code> during failover:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>tezbake tezsign advanced set-level consensus &lt;level&gt;
-</span></span><span style="display:flex;"><span>tezbake tezsign advanced set-level companion &lt;level&gt;
-</span></span></code></pre></div><p>Run the command for each TezSign device key alias that signs for the baker. The common aliases are <code>consensus</code> and <code>companion</code>. If you used different TezSign device aliases, replace them.</p>
-<p>These are TezSign device key aliases, not necessarily the local Octez aliases loaded by the baker. For example, your TezSign device key may still be named <code>consensus</code> even if TezBake loads it locally as <code>baker</code>.</p>
+<p>Use this procedure only if you choose to set levels manually. It updates HWM state without creating keys or changing their identities.</p>
+<h3 id="1-stop-signing-and-isolate-the-original">1. Stop Signing and Isolate the Original</h3>
+<p>Stop the local services before connecting the restored device, and keep every other baker using the same keys stopped. Disconnect the original signer.</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>tezbake stop
+</span></span><span style="display:flex;"><span>tezbake info
+</span></span></code></pre></div><p>Confirm that the baker and signer services are stopped. This also prevents an automatic-unlock service from making the spare available before you finish checking it. Connect only the restored device; keep services stopped while running the management commands below.</p>
+<h3 id="2-unlock-and-inspect-the-keys">2. Unlock and Inspect the Keys</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>tezbake tezsign status
+</span></span><span style="display:flex;"><span>tezbake tezsign unlock
+</span></span><span style="display:flex;"><span>tezbake tezsign status --full
+</span></span></code></pre></div><p>Confirm the expected public addresses and <code>UNLOCKED</code> state. <strong>Unlock is required before <code>set-level</code>.</strong> A locked-key status report does not expose its persisted HWM, so zero counters while locked are not proof of lost state.</p>
+<p>Record the block, preattestation, and attestation levels for every signing alias. The common device aliases are <code>consensus</code> and <code>companion</code>; these may differ from local Octez aliases such as <code>baker</code>.</p>
+<h3 id="3-choose-a-fresh-target-level">3. Choose a Fresh Target Level</h3>
+<p>Read the current level from a trusted, synchronized RPC for the baker&rsquo;s network. For mainnet, this read-only example uses a public RPC because <code>tezbake stop</code> also stops the local node:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>curl -fsS --max-time <span style="color:#0000cf;font-weight:bold">15</span> https://rpc.tzkt.io/mainnet/chains/main/blocks/head/header
+</span></span></code></pre></div><p>Check the response&rsquo;s network and timestamp as well as its <code>level</code>. For a testnet, use that testnet&rsquo;s RPC instead. Choose a target above the fresh chain level and all existing HWM levels for the keys being prepared; a margin such as <code>+10</code> is a common recovery choice. Use a fresh value at the time of the switch, not a number copied from a support conversation.</p>
+<h3 id="4-set-and-verify-each-alias">4. Set and Verify Each Alias</h3>
+<p>Replace <code>&lt;target-level&gt;</code> with the integer you chose, and replace the aliases if your device uses different names:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>tezbake tezsign advanced set-level consensus &lt;target-level&gt;
+</span></span><span style="display:flex;"><span>tezbake tezsign advanced set-level companion &lt;target-level&gt;
+</span></span><span style="display:flex;"><span>tezbake tezsign status --full
+</span></span></code></pre></div><p>For each alias, verify <code>UNLOCKED</code> and that all three HWM levels equal the target, with rounds reset to <code>0</code>. Current firmware requires a target strictly greater than each existing level. If a command fails, inspect the error and current state before proceeding; do not delete HWM files or try to lower the counters.</p>
+<h3 id="5-resume-or-store-the-spare">5. Resume or Store the Spare</h3>
+<p>For a spare-card test, disconnect and store it offline. For an actual failover, with the original still unable to sign:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>tezbake start
+</span></span><span style="display:flex;"><span>tezbake info --signer
+</span></span><span style="display:flex;"><span>tezbake info
+</span></span><span style="display:flex;"><span>tezbake info --dal
+</span></span></code></pre></div><p>Setting a target ahead of the chain can temporarily reject signing requests until the chain advances past that target. Check the signer/baker logs and verify resumed attestations; do not lower HWM to remove this expected delay.</p>
+<p>Once the chain passes that level, <a href="/getting-started/baker-signal/#check-attestation-and-dal">check Baker Signal on Tezos.Systems</a> for new attestations from the recovered mainnet baker.</p>
 <h2 id="failover-example">Failover Example</h2>
-<p>If the current level is <code>8000000</code> and you want a small safety margin:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>tezbake tezsign advanced set-level consensus <span style="color:#0000cf;font-weight:bold">8000010</span>
-</span></span><span style="display:flex;"><span>tezbake tezsign advanced set-level companion <span style="color:#0000cf;font-weight:bold">8000010</span>
-</span></span></code></pre></div><p>Do not lower a high-watermark level casually. Only change it when you are intentionally preparing a restored, migrated, or backup TezSign card to resume baking safely.</p>
+<p>If a fresh chain check reports level <code>8000000</code> and all recorded counters are lower, <code>8000010</code> illustrates a target with a ten-level margin. This is an example only. Recalculate for the current chain and the actual device counters before running the commands above.</p>
 <h2 id="related-guides">Related Guides</h2>
 <ul>
 <li><a href="/tezsign/tutorials/back-up-and-restore-data/">Back Up and Restore TezSign Data</a> - Restore the TezSign data folder</li>

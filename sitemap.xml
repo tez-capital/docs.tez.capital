@@ -100,6 +100,8 @@
   </url><url>
     <loc>/tezbake/reference/cmd/tezbake_octez-signer/</loc>
   </url><url>
+    <loc>/tezbake/reference/cmd/tezbake_pack/</loc>
+  </url><url>
     <loc>/tezbake/reference/cmd/tezbake_pay/</loc>
   </url><url>
     <loc>/tezbake/reference/cmd/tezbake_peak/</loc>
@@ -125,6 +127,8 @@
     <loc>/tezbake/reference/cmd/tezbake_stop/</loc>
   </url><url>
     <loc>/tezbake/reference/cmd/tezbake_tezsign/</loc>
+  </url><url>
+    <loc>/tezbake/reference/cmd/tezbake_unpack/</loc>
   </url><url>
     <loc>/tezbake/reference/cmd/tezbake_update-dal-profiles/</loc>
   </url><url>
@@ -214,11 +218,15 @@
   </url><url>
     <loc>/tezpay/tutorials/troubleshooting/</loc>
   </url><url>
+    <loc>/getting-started/baker-signal/</loc>
+  </url><url>
     <loc>/tezbake/tutorials/baking-with-dal/</loc>
   </url><url>
     <loc>/tezbake/tutorials/failover-procedure/</loc>
   </url><url>
     <loc>/tezbox/</loc>
+  </url><url>
+    <loc>/tezsign/tutorials/troubleshooting/</loc>
   </url><url>
     <loc>/tezbake/tutorials/baking-without-dal/</loc>
   </url><url>

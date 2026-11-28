@@ -131,6 +131,7 @@
 &lt;h2 id=&#34;tezpeak-example-screenshot&#34;&gt;TezPeak example screenshot&lt;/h2&gt;
 &lt;p&gt;&lt;img src=&#34;/tezbake/tutorial/tezpeakexample.png&#34; alt=&#34;TezPeak example screenshot&#34;&gt;&lt;/p&gt;
 &lt;hr&gt;
+&lt;p&gt;Alongside the local TezPeak dashboard, &lt;a href=&#34;/getting-started/baker-signal/&#34;&gt;use Baker Signal on Tezos.Systems&lt;/a&gt; to plan mainnet maintenance and verify consensus and DAL participation on-chain.&lt;/p&gt;
 &lt;h2 id=&#34;whats-next&#34;&gt;What&amp;rsquo;s Next&lt;/h2&gt;
 &lt;p&gt;✅ &lt;strong&gt;TezPeak is running!&lt;/strong&gt; Here are additional things you can do:&lt;/p&gt;
 &lt;ol&gt;

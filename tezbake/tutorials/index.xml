@@ -273,10 +273,7 @@ The DAL acts like an overflow area for data, where large amounts of information 
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake info
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake info --dal
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;If the baker log says a tz4 consensus key &amp;ldquo;has not been provided to the baker,&amp;rdquo; recheck the &lt;code&gt;--key-alias&lt;/code&gt; imports and &lt;code&gt;configuration.additional_key_aliases&lt;/code&gt;.&lt;/p&gt;
-&lt;p&gt;For TezSign backup, failover, or migration, you can set the high-watermark level for each TezSign signing alias before the backup signs again:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign advanced set-level consensus &amp;lt;level&amp;gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign advanced set-level companion &amp;lt;level&amp;gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Use the current chain level, or current level plus a small safety margin during failover. Replace &lt;code&gt;consensus&lt;/code&gt; or &lt;code&gt;companion&lt;/code&gt; if your TezSign device uses different key aliases.&lt;/p&gt;
+&lt;p&gt;For TezSign restore or migration, keep the original signer offline and use only one active baker with these keys. Manually setting HWM is optional; follow &lt;a href=&#34;/tezsign/tutorials/high-watermark-recovery/&#34;&gt;High-Watermark Recovery&lt;/a&gt; if you choose that extra precaution. It explains how to stop signing, unlock the device, choose a fresh level, and verify before restart.&lt;/p&gt;
 &lt;p&gt;The options below are retained for compatibility and testing. New mainnet bakers should use the TezSign path above.&lt;/p&gt;
 &lt;h4 id=&#34;option-2---deprecated-import-ledger-key-to-tezbake-signer&#34;&gt;(Option 2 - DEPRECATED) Import Ledger key to TezBake signer&lt;/h4&gt;
 &lt;blockquote&gt;
@@ -507,7 +504,7 @@ The DAL acts like an overflow area for data, where large amounts of information 
 &lt;h2 id=&#34;whats-next&#34;&gt;What&amp;rsquo;s Next&lt;/h2&gt;
 &lt;p&gt;✅ &lt;strong&gt;Your baker is running!&lt;/strong&gt; Here&amp;rsquo;s what to set up next:&lt;/p&gt;
 &lt;ol&gt;
-&lt;li&gt;&lt;a href=&#34;/tezbake/tutorials/monitoring-logs-and-status/&#34;&gt;Monitor your baker&lt;/a&gt; — Track sync status and performance&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;/tezbake/tutorials/monitoring-logs-and-status/&#34;&gt;Check local sync and service status&lt;/a&gt;. Use &lt;a href=&#34;/getting-started/baker-signal/&#34;&gt;Baker Signal on Tezos.Systems&lt;/a&gt; for upcoming maintenance gaps and on-chain attestation and DAL performance.&lt;/li&gt;
 &lt;li&gt;&lt;a href=&#34;/tezwatch/tutorials/setup/&#34;&gt;Set up TezWatch alerts&lt;/a&gt; — Get notified about missed attestations&lt;/li&gt;
 &lt;li&gt;&lt;a href=&#34;/tezpay/tutorials/setup/&#34;&gt;Configure TezPay&lt;/a&gt; — Automate delegator payouts&lt;/li&gt;
 &lt;li&gt;&lt;a href=&#34;/tezpeak/tutorials/setup/&#34;&gt;Install TezPeak dashboard&lt;/a&gt; — Visual monitoring interface&lt;/li&gt;
@@ -790,6 +787,7 @@ You may start baking with as little as 1000 XTZ if you configure additional sour
 &lt;h2 id=&#34;tezsign-kbs&#34;&gt;TezSign KBs&lt;/h2&gt;
 &lt;p&gt;These pages cover the deeper TezSign tasks that are important for reliability, recovery, and long-term operations. They are not all required to get your first baker running, but you should work through them after setup.&lt;/p&gt;
 &lt;ul&gt;
+&lt;li&gt;&lt;a href=&#34;/tezsign/tutorials/troubleshooting/&#34;&gt;Troubleshooting TezSign&lt;/a&gt; - Version checks, post-upgrade detection failures, backups, and locked keys&lt;/li&gt;
 &lt;li&gt;&lt;a href=&#34;/tezsign/tutorials/hardware-and-flashing/&#34;&gt;Hardware and Flashing&lt;/a&gt; - Hardware choices, SD cards, and image flashing&lt;/li&gt;
 &lt;li&gt;&lt;a href=&#34;/tezsign/tutorials/back-up-and-restore-data/&#34;&gt;Back Up and Restore TezSign Data&lt;/a&gt; - SD-card data backup, restore, and migration&lt;/li&gt;
 &lt;li&gt;&lt;a href=&#34;/tezsign/tutorials/high-watermark-recovery/&#34;&gt;High-Watermark Recovery&lt;/a&gt; - Set TezSign HWM levels during failover or migration&lt;/li&gt;
@@ -822,7 +820,8 @@ You may start baking with as little as 1000 XTZ if you configure additional sour
       <description>
         
         
-        &lt;blockquote&gt;
+        &lt;p&gt;Before an upgrade that interrupts baking, &lt;a href=&#34;/getting-started/baker-signal/#plan-maintenance&#34;&gt;check your maintenance gap on Tezos.Systems&lt;/a&gt;. Choose an outage long enough for the update and node catch-up.&lt;/p&gt;
+&lt;blockquote&gt;
 &lt;p&gt;&lt;strong&gt;ℹ️ INFO: Quick Reference&lt;/strong&gt;&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake upgrade                &lt;span style=&#34;color:#8f5902;font-style:italic&#34;&gt;# Upgrade all components (Octez binaries + ami/eli)&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake upgrade --branch next  &lt;span style=&#34;color:#8f5902;font-style:italic&#34;&gt;# Switch to the next/RC branch when support asks&lt;/span&gt;
@@ -885,6 +884,7 @@ You may start baking with as little as 1000 XTZ if you configure additional sour
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8f5902;font-style:italic&#34;&gt;# you may be prompted for sudo password&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;what-should-i-do-after-updating&#34;&gt;What should I do after updating?&lt;/h2&gt;
 &lt;p&gt;After all updates and changes to your Tezos node, always ensure your baking process continues successfully by monitoring its performance on &lt;a href=&#34;https://tzkt.io&#34;&gt;https://tzkt.io&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;In &lt;a href=&#34;/getting-started/baker-signal/#check-attestation-and-dal&#34;&gt;Baker Signal&lt;/a&gt;, look for attestations at levels after the restart and check DAL as new slots become eligible.&lt;/p&gt;
 &lt;p&gt;Check your TezBake stack versions to ensure they are up to date:&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake version --all
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;You should see the expected Octez version along with the release date of the binaries.&lt;/p&gt;
@@ -928,6 +928,7 @@ You may start baking with as little as 1000 XTZ if you configure additional sour
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/blockquote&gt;
 &lt;h2 id=&#34;monitoring&#34;&gt;Monitoring&lt;/h2&gt;
 &lt;p&gt;TezBake gives you the option to monitor all Tezos node and baking services. TezBake utilizes the journalctl utility included in most Linux distribution to store and manage its logging.  You can extract all logs for a node easily to diagnose any issues. This tutorial will walk you through the process of monitoring your TezBake node.&lt;/p&gt;
+&lt;p&gt;For a view from the network, &lt;a href=&#34;/getting-started/baker-signal/&#34;&gt;open your baker’s signal on Tezos.Systems&lt;/a&gt;. It shows upcoming maintenance gaps, recent consensus attestations and DAL slot participation. Use the latest attestation level to find the same event in your local logs.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;monitor-overall-tezbake-status&#34;&gt;Monitor overall TezBake status&lt;/h2&gt;
 &lt;p&gt;Run this command to get the status of your baker in a snapshot. After first setting up and starting the baker, you may need to give it a minute or 2 before the status display stops changing and missing some information. If you notice there is an error status on any of the fields after around 3-5 minutes of starting the services, seek out help in the Tez Capital community as there is something that probably needs tweaking.&lt;/p&gt;
@@ -1232,6 +1233,7 @@ Services:
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake bootstrap-node https://snapshots.tzinit.org/mainnet/rolling --no-check  &lt;span style=&#34;color:#8f5902;font-style:italic&#34;&gt;# Fast, trusts source&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake start
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/blockquote&gt;
+&lt;p&gt;If you are re-bootstrapping an active mainnet baker, &lt;a href=&#34;/getting-started/baker-signal/#plan-maintenance&#34;&gt;check its upcoming round-0 rights on Tezos.Systems&lt;/a&gt;. Allow time for both the snapshot import and catch-up.&lt;/p&gt;
 &lt;h2 id=&#34;prerequisites&#34;&gt;Prerequisites&lt;/h2&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;&lt;a href=&#34;/tezbake/tutorials/baking-on-mainnet/&#34;&gt;TezBake installed and configured&lt;/a&gt;&lt;/strong&gt; — TezBake must already be set up on your machine&lt;/li&gt;
@@ -1361,9 +1363,8 @@ Services:
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;curl http://127.0.0.1:8732/version
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;curl http://127.0.0.1:8732/chains/main/blocks/head/header
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/blockquote&gt;
-&lt;p&gt;After DAL is operational again, check your baker externally at:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;https://tezos.systems/YOUR_TEZOS_DOMAIN_OR_ADDRESS
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;companion-key-check&#34;&gt;Companion Key Check&lt;/h2&gt;
+&lt;p&gt;After recovery, &lt;a href=&#34;/getting-started/baker-signal/#check-attestation-and-dal&#34;&gt;check your baker’s DAL participation on Tezos.Systems&lt;/a&gt;. As new slots become eligible, confirm the attested count is increasing.&lt;/p&gt;
+&lt;h2 id=&#34;companion-key-check&#34;&gt;Companion Key Check&lt;/h2&gt;
 &lt;p&gt;If you use a tz4/BLS consensus key, confirm the DAL companion key is loaded by the baker:&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake node show configuration.additional_key_aliases
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake info --dal
@@ -1437,32 +1438,28 @@ Services:
 &lt;li&gt;&lt;strong&gt;TezSign&lt;/strong&gt;: Unplug the USB cable from the primary computer&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Ledger&lt;/strong&gt;: Unplug from primary and close the Baking app&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;If you cannot access the primary machine physically, wait at least 2-3 blocks (~12-18 seconds at 6-second block times) after the last known signing before proceeding.&lt;/p&gt;
+&lt;p&gt;If you cannot access the primary physically, use a verified remote shutdown or other isolation that prevents it from signing. An unreachable host may still be baking. Waiting a fixed number of blocks does not establish that it has stopped.&lt;/p&gt;
 &lt;h3 id=&#34;step-4-note-current-block-level&#34;&gt;Step 4: Note Current Block Level&lt;/h3&gt;
 &lt;p&gt;Check the current block level on a block explorer:&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8f5902;font-style:italic&#34;&gt;# Or use your backup node if synced&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake info
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Record this level - you&amp;rsquo;ll use it for the High Watermark (HWM).&lt;/p&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Record the network and a fresh level if you plan to set HWM. For TezSign, this is an optional extra precaution; missing &lt;code&gt;level2.bin&lt;/code&gt; alone does not make a restored key unusable.&lt;/p&gt;
 &lt;h3 id=&#34;step-5-setup-backup-signer&#34;&gt;Step 5: Setup Backup Signer&lt;/h3&gt;
-&lt;p&gt;Connect your backup signer to the backup computer:&lt;/p&gt;
+&lt;p&gt;Keep the backup computer&amp;rsquo;s baking and signer services stopped while preparing the signer:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake stop
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake info
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Confirm they are stopped, then connect only the backup signer.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;For TezSign:&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;If the backup SD card is newly flashed, restore the &lt;code&gt;tezsign&lt;/code&gt; folder from the &lt;code&gt;data&lt;/code&gt; partition backup before using it. See &lt;a href=&#34;/tezsign/tutorials/back-up-and-restore-data/&#34;&gt;Back Up and Restore TezSign Data&lt;/a&gt;.&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8f5902;font-style:italic&#34;&gt;# Initialize if not already done&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake setup-tezsign --init --platform
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8f5902;font-style:italic&#34;&gt;# Set HWM for each TezSign signing alias&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign advanced set-level consensus &amp;lt;current_level+10&amp;gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign advanced set-level companion &amp;lt;current_level+10&amp;gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8f5902;font-style:italic&#34;&gt;# The device should already have keys from initial setup&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8f5902;font-style:italic&#34;&gt;# Verify it&amp;#39;s detected&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake info
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Replace &lt;code&gt;consensus&lt;/code&gt; and &lt;code&gt;companion&lt;/code&gt; if your TezSign device uses different key aliases. These are TezSign device aliases, not necessarily the local Octez aliases loaded by the baker.&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign status
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign unlock
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign status --full
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Verify the expected public addresses and unlocked keys. Do not initialize a new master store or generate new keys to restore an existing signer. If you choose to set HWM manually, complete &lt;a href=&#34;/tezsign/tutorials/high-watermark-recovery/&#34;&gt;High-Watermark Recovery&lt;/a&gt; before Step 6; unlock is required first, and the target must exceed the existing counters. Use the device aliases, which may differ from local Octez aliases.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;For Ledger:&lt;/strong&gt;&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8f5902;font-style:italic&#34;&gt;# Import with HWM set to current block level + 10&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake setup-ledger --platform --import-key --authorize --hwm &amp;lt;current_level+10&amp;gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;ℹ️ INFO: HWM Safety Margin:&lt;/strong&gt; Setting HWM slightly above current level ensures your backup won&amp;rsquo;t sign any block the primary might have signed. For TezSign, set the level for every signing alias, commonly &lt;code&gt;consensus&lt;/code&gt; and &lt;code&gt;companion&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;ℹ️ INFO: HWM Safety Margin:&lt;/strong&gt; Advancing HWM adds a guard against older signing requests and may delay signing until the chain advances. It does not prevent an active primary from signing new levels too. The primary must remain unable to sign.&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h3 id=&#34;step-6-start-backup-baker&#34;&gt;Step 6: Start Backup Baker&lt;/h3&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake start
@@ -1475,7 +1472,7 @@ Services:
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;step-7-verify-baking-resumes&#34;&gt;Step 7: Verify Baking Resumes&lt;/h3&gt;
 &lt;p&gt;Monitor your baker for the next few blocks:&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake node log baker -f
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;You should see attestation and baking activity. Check block explorers to confirm your baker is producing blocks and attestations.&lt;/p&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;You should see attestation and baking activity. Once the backup is running, &lt;a href=&#34;/getting-started/baker-signal/#check-attestation-and-dal&#34;&gt;check Baker Signal on Tezos.Systems&lt;/a&gt; for attestations at levels after the switch and for DAL participation as slots become eligible.&lt;/p&gt;
 &lt;h2 id=&#34;after-failover&#34;&gt;After Failover&lt;/h2&gt;
 &lt;h3 id=&#34;investigate-primary-failure&#34;&gt;Investigate Primary Failure&lt;/h3&gt;
 &lt;p&gt;Once stable on backup, investigate what happened:&lt;/p&gt;
@@ -1493,22 +1490,13 @@ Services:
 &lt;li&gt;Keep it ready for the next failover&lt;/li&gt;
 &lt;/ol&gt;
 &lt;h3 id=&#34;update-hwm-on-repaired-primary&#34;&gt;Update HWM on Repaired Primary&lt;/h3&gt;
-&lt;p&gt;When the repaired machine becomes your backup:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8f5902;font-style:italic&#34;&gt;# Set TezSign HWM to current level when you eventually need to use it&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign advanced set-level consensus &amp;lt;current_level&amp;gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign advanced set-level companion &amp;lt;current_level&amp;gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8f5902;font-style:italic&#34;&gt;# For Ledger, import or re-authorize with the current-level HWM&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8f5902;font-style:italic&#34;&gt;# tezbake setup-ledger --platform --import-key --authorize --hwm &amp;lt;current_level&amp;gt;&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8f5902;font-style:italic&#34;&gt;# Don&amp;#39;t pre-authorize - wait until needed&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;emergency-cannot-access-primary&#34;&gt;Emergency: Cannot Access Primary&lt;/h2&gt;
+&lt;p&gt;Keep the repaired signer offline. At the next actual switch, stop and isolate the then-active signer first. Use a fresh chain level and inspect the restored device&amp;rsquo;s current counters if you choose the optional &lt;a href=&#34;/tezsign/tutorials/high-watermark-recovery/&#34;&gt;TezSign HWM procedure&lt;/a&gt;. For Ledger, use the current-level HWM when authorizing it at failover time.&lt;/p&gt;
+&lt;h2 id=&#34;emergency-cannot-access-primary&#34;&gt;Emergency: Cannot Access Primary&lt;/h2&gt;
 &lt;p&gt;If your primary is completely unreachable (fire, theft, hardware death):&lt;/p&gt;
 &lt;ol&gt;
-&lt;li&gt;&lt;strong&gt;Wait 2-3 minutes&lt;/strong&gt; - Ensure any queued signatures complete&lt;/li&gt;
-&lt;li&gt;Check block explorer - Note the last block your baker signed&lt;/li&gt;
-&lt;li&gt;Set backup HWM to that level + 10&lt;/li&gt;
-&lt;li&gt;Proceed with failover steps 5-7&lt;/li&gt;
+&lt;li&gt;Establish that the primary cannot sign, through power-off, disconnection, or another verified isolation method. Network unreachability and silence on an explorer are insufficient by themselves.&lt;/li&gt;
+&lt;li&gt;If that cannot be established, contact the team to plan recovery rather than enabling a second copy of the same keys.&lt;/li&gt;
+&lt;li&gt;Once isolated, check a fresh chain level and continue with steps 4-7. Setting HWM or waiting a few minutes cannot make two active copies safe.&lt;/li&gt;
 &lt;/ol&gt;
 &lt;h2 id=&#34;common-mistakes-to-avoid&#34;&gt;Common Mistakes to Avoid&lt;/h2&gt;
 &lt;table&gt;
@@ -1524,8 +1512,8 @@ Services:
 &lt;td&gt;Double baking → Slashing&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;Not updating HWM&lt;/td&gt;
-&lt;td&gt;Potentially signing at same level → Slashing&lt;/td&gt;
+&lt;td&gt;Treating HWM as protection against a still-active primary&lt;/td&gt;
+&lt;td&gt;Both copies can sign new levels&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;Pre-authorizing backup signer&lt;/td&gt;
@@ -1539,11 +1527,11 @@ Services:
 &lt;/table&gt;
 &lt;h2 id=&#34;failover-checklist&#34;&gt;Failover Checklist&lt;/h2&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;input disabled=&#34;&#34; type=&#34;checkbox&#34;&gt; Primary confirmed down or stopped&lt;/li&gt;
+&lt;li&gt;&lt;input disabled=&#34;&#34; type=&#34;checkbox&#34;&gt; Primary verified unable to sign&lt;/li&gt;
 &lt;li&gt;&lt;input disabled=&#34;&#34; type=&#34;checkbox&#34;&gt; Primary signer physically disconnected&lt;/li&gt;
 &lt;li&gt;&lt;input disabled=&#34;&#34; type=&#34;checkbox&#34;&gt; Current block level noted&lt;/li&gt;
 &lt;li&gt;&lt;input disabled=&#34;&#34; type=&#34;checkbox&#34;&gt; Backup signer connected&lt;/li&gt;
-&lt;li&gt;&lt;input disabled=&#34;&#34; type=&#34;checkbox&#34;&gt; HWM set appropriately&lt;/li&gt;
+&lt;li&gt;&lt;input disabled=&#34;&#34; type=&#34;checkbox&#34;&gt; If manually setting TezSign HWM, unlock and level verification completed&lt;/li&gt;
 &lt;li&gt;&lt;input disabled=&#34;&#34; type=&#34;checkbox&#34;&gt; Backup baker started&lt;/li&gt;
 &lt;li&gt;&lt;input disabled=&#34;&#34; type=&#34;checkbox&#34;&gt; Attestations/blocks appearing in logs&lt;/li&gt;
 &lt;li&gt;&lt;input disabled=&#34;&#34; type=&#34;checkbox&#34;&gt; Block explorer confirms activity&lt;/li&gt;
@@ -1632,7 +1620,8 @@ Services:
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;If your TezSign consensus key is imported as &lt;code&gt;consensus&lt;/code&gt; instead of &lt;code&gt;baker&lt;/code&gt;, include both aliases:&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake node modify --set configuration.additional_key_aliases &lt;span style=&#34;color:#4e9a06&#34;&gt;&amp;#39;[&amp;#34;consensus&amp;#34;,&amp;#34;companion&amp;#34;]&amp;#39;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake upgrade
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;run-dal-elsewhere&#34;&gt;Run DAL Elsewhere&lt;/h2&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;After restoring DAL on mainnet, &lt;a href=&#34;/getting-started/baker-signal/#check-attestation-and-dal&#34;&gt;check the attested and eligible slot counts on Tezos.Systems&lt;/a&gt; as new assignments arrive.&lt;/p&gt;
+&lt;h2 id=&#34;run-dal-elsewhere&#34;&gt;Run DAL Elsewhere&lt;/h2&gt;
 &lt;p&gt;If your goal is to avoid exposing the same IP address for your L1 node and DAL node, or you want the DAL node on a different host, do not use the no-DAL path.&lt;/p&gt;
 &lt;p&gt;Use &lt;a href=&#34;/tezbake/tutorials/baking-with-prism/&#34;&gt;Baking with Prism&lt;/a&gt; to connect TezBake components across hosts while keeping DAL enabled.&lt;/p&gt;
 &lt;h2 id=&#34;related-guides&#34;&gt;Related Guides&lt;/h2&gt;
@@ -1700,10 +1689,7 @@ DAL is part of the standard baker setup. If your Docker deployment intentionally
 &lt;p&gt;Now that your node is in full sync, you can proceed with the most important part: (1) your baker parameters import into your baker node and (2) submit your baker registration on the blockchain.&lt;/p&gt;
 &lt;p&gt;You have the option to use a TezSign device, a Ledger hardware wallet, or a local unencrypted software key (soft key). TezSign is recommended for new bakers. Ledger remains a valid option for existing setups. See the TezSign section in &lt;a href=&#34;/tezbake/tutorials/baking-on-mainnet/#recommended-set-up-tezsign-consensus-and-companion-keys&#34;&gt;Baking on Mainnet&lt;/a&gt; for the recommended approach.&lt;/p&gt;
 &lt;p&gt;If you use TezSign, back up the &lt;code&gt;tezsign&lt;/code&gt; folder from the Linux-only &lt;code&gt;data&lt;/code&gt; partition after key generation. See &lt;a href=&#34;/tezsign/tutorials/back-up-and-restore-data/&#34;&gt;Back Up and Restore TezSign Data&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;For TezSign backup, failover, or migration, set the high-watermark level for each TezSign signing alias before the backup signs again:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign advanced set-level consensus &amp;lt;level&amp;gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign advanced set-level companion &amp;lt;level&amp;gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Use the current chain level, or current level plus a small safety margin during failover. Replace &lt;code&gt;consensus&lt;/code&gt; or &lt;code&gt;companion&lt;/code&gt; if your TezSign device uses different key aliases.&lt;/p&gt;
+&lt;p&gt;For TezSign restore or migration, keep the original signer offline and use only one active baker with these keys. Manually setting HWM is optional; see &lt;a href=&#34;/tezsign/tutorials/high-watermark-recovery/&#34;&gt;High-Watermark Recovery&lt;/a&gt; for the ordered procedure. For a controlled spare-card test, stop the container&amp;rsquo;s baking/signing services and prevent automatic restart before attaching and unlocking the spare.&lt;/p&gt;
 &lt;p&gt;You will have to first fund your baker address with enough tez (6000 minimum) to cover the bond requirement. You can do this by sending tez from your main account or exchange to the baker address.&lt;/p&gt;
 &lt;h4 id=&#34;option-1-import-ledger-key-to-tezbake-signer&#34;&gt;(Option 1) Import Ledger key to TezBake signer&lt;/h4&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake setup-ledger --platform --import-key --authorize --hwm &lt;span style=&#34;color:#0000cf;font-weight:bold&#34;&gt;1&lt;/span&gt;
@@ -1773,6 +1759,7 @@ Putting the baker on a non-default derivation path provides an additional layer 
 &lt;p&gt;Check your baking rights schedule to confirm if re-registration is needed.&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;hr&gt;
+&lt;p&gt;Once your mainnet container is baking, &lt;a href=&#34;/getting-started/baker-signal/&#34;&gt;open Baker Signal on Tezos.Systems&lt;/a&gt; to check upcoming rights, recent attestations and DAL participation.&lt;/p&gt;
 &lt;h2 id=&#34;related-guides&#34;&gt;Related Guides&lt;/h2&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;a href=&#34;/tezbake/tutorials/baking-on-mainnet/&#34;&gt;Baking on Mainnet&lt;/a&gt; - Standard installation guide&lt;/li&gt;
@@ -1912,10 +1899,8 @@ If you are baking with a tz1-3 key, you do NOT need a companion key. All instruc
 &lt;p&gt;&lt;a href=&#34;/tezbake/tutorials/baking-on-mainnet/#recommended-set-up-tezsign-consensus-and-companion-keys&#34;&gt;Baking on Mainnet — TezSign consensus and companion keys&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;After the keys are generated, back up the whole &lt;code&gt;tezsign&lt;/code&gt; folder from the Linux-only &lt;code&gt;data&lt;/code&gt; partition before relying on the device for production baking:&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;/tezsign/tutorials/back-up-and-restore-data/&#34;&gt;Back Up and Restore TezSign Data&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;If you later restore or migrate that TezSign data to another card, set the high-watermark level for both TezSign signing aliases before the backup signs again:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign advanced set-level consensus &amp;lt;level&amp;gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign advanced set-level companion &amp;lt;level&amp;gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;Step 2 — Register the keys on-chain using TezGov (recommended):&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;If you later restore or migrate that TezSign data, keep the original signer offline and use only one active baker with these keys. Missing &lt;code&gt;level2.bin&lt;/code&gt; alone does not prevent restoring the keys. Manually setting HWM is optional; follow &lt;a href=&#34;/tezsign/tutorials/high-watermark-recovery/&#34;&gt;High-Watermark Recovery&lt;/a&gt; if you choose that extra precaution.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Step 2 — Register the keys on-chain using TezGov (recommended):&lt;/strong&gt;&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;Connect to &lt;a href=&#34;https://gov.tez.capital&#34;&gt;gov.tez.capital&lt;/a&gt; with your &lt;strong&gt;Ledger&lt;/strong&gt; (manager key, Tezos Wallet app)&lt;/li&gt;
 &lt;li&gt;Navigate to &lt;strong&gt;Baker Management → Keys&lt;/strong&gt;&lt;/li&gt;
@@ -2017,6 +2002,7 @@ If you are baking with a tz1-3 key, you do NOT need a companion key. All instruc
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake upgrade --signer
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake start --signer
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;hr&gt;
+&lt;p&gt;After the new key activates on mainnet, &lt;a href=&#34;/getting-started/baker-signal/#check-attestation-and-dal&#34;&gt;check attestation and DAL performance on Tezos.Systems&lt;/a&gt; using the registered baker address.&lt;/p&gt;
 &lt;h2 id=&#34;related-guides&#34;&gt;Related Guides&lt;/h2&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;a href=&#34;/tezbake/tutorials/baking-on-mainnet/&#34;&gt;Baking on Mainnet&lt;/a&gt; - Standard setup guide&lt;/li&gt;
@@ -2359,6 +2345,7 @@ If you are baking with a tz1-3 key, you do NOT need a companion key. All instruc
 &lt;p&gt;Once all keys and configs are in place, run:&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake start
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;TezBake will initialize all services and Prism tunnels. You should now have a secure, low-latency connection across your baking infrastructure.&lt;/p&gt;
+&lt;p&gt;On mainnet, &lt;a href=&#34;/getting-started/baker-signal/#check-attestation-and-dal&#34;&gt;check the baker’s consensus and DAL participation on Tezos.Systems&lt;/a&gt; once the Prism tunnels are up.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;troubleshooting&#34;&gt;Troubleshooting&lt;/h2&gt;
 &lt;ul&gt;
@@ -2421,6 +2408,9 @@ If you are baking with a tz1-3 key, you do NOT need a companion key. All instruc
 &lt;h2 id=&#34;what-to-check&#34;&gt;What to Check&lt;/h2&gt;
 &lt;p&gt;Before assuming something is broken, check the following:&lt;/p&gt;
 &lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Are the misses continuing?&lt;/strong&gt; &lt;a href=&#34;/getting-started/baker-signal/#check-attestation-and-dal&#34;&gt;Check Baker Signal on Tezos.Systems&lt;/a&gt; for recent consensus attestation results and the latest level. The DAL card tracks a separate set of duties.&lt;/p&gt;
+&lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;Was it a broader issue?&lt;/strong&gt;&lt;br&gt;
 Look up the block in &lt;a href=&#34;https://tzkt.io/&#34;&gt;TzKT&lt;/a&gt; and see how many attestations were included.&lt;br&gt;
@@ -2518,6 +2508,10 @@ Use:&lt;br&gt;
 &lt;td&gt;&lt;a href=&#34;#tezsign-usb-issues&#34;&gt;TezSign USB Issues&lt;/a&gt;&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
+&lt;td&gt;TezSign &lt;code&gt;vendor probe failed&lt;/code&gt; / not detected after signer upgrade&lt;/td&gt;
+&lt;td&gt;&lt;a href=&#34;#tezsign-not-detected-after-signer-upgrade&#34;&gt;TezSign Not Detected After Signer Upgrade&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
 &lt;td&gt;DAL not attesting / no peers&lt;/td&gt;
 &lt;td&gt;&lt;a href=&#34;#dal-troubleshooting&#34;&gt;DAL Troubleshooting&lt;/a&gt;&lt;/td&gt;
 &lt;/tr&gt;
@@ -2602,9 +2596,13 @@ Use:&lt;br&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#204a87&#34;&gt;hash&lt;/span&gt; -r
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;This is needed because tezbake moved to &lt;code&gt;/usr/local/bin/tezbake&lt;/code&gt;.&lt;/p&gt;
 &lt;h3 id=&#34;tezsign-usb-issues&#34;&gt;TezSign USB Issues&lt;/h3&gt;
-&lt;p&gt;If your TezSign device becomes unresponsive or you see timeout errors, try resetting the USB port before rebooting the machine:&lt;/p&gt;
+&lt;p&gt;Start with &lt;a href=&#34;/tezsign/tutorials/troubleshooting/&#34;&gt;Troubleshooting TezSign&lt;/a&gt; to collect versions and recent logs. In particular, &lt;code&gt;vendor probe failed&lt;/code&gt; or &lt;code&gt;bad reply (iface) n=0&lt;/code&gt; after an upgrade can indicate a host/gadget compatibility problem; resetting USB will not update the gadget image.&lt;/p&gt;
+&lt;p&gt;If the versions are compatible and the device is unresponsive, a USB port reset may help during maintenance:&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tezbake tezsign advanced usb-port-reset
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;This often recovers the device without requiring a full system restart.&lt;/p&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;This interrupts signing. For cable, power, hub, and controller checks, see &lt;a href=&#34;/tezsign/tutorials/usb-power-reliability/&#34;&gt;USB and Power Reliability&lt;/a&gt;.&lt;/p&gt;
+&lt;h3 id=&#34;tezsign-not-detected-after-signer-upgrade&#34;&gt;TezSign Not Detected After Signer Upgrade&lt;/h3&gt;
+&lt;p&gt;&lt;code&gt;xtz.signer&lt;/code&gt; 25.2.1 and newer requires TezSign &lt;code&gt;release-202610041210&lt;/code&gt; or newer. If detection fails after a signer upgrade, check the gadget image version before assuming a USB or hardware fault. A disconnected status alone does not prove that the image is too old.&lt;/p&gt;
+&lt;p&gt;Follow &lt;a href=&#34;/tezsign/tutorials/troubleshooting/#host-and-gadget-compatibility&#34;&gt;Host and Gadget Compatibility&lt;/a&gt; to identify both components. If the gadget image is older, update it using &lt;a href=&#34;/tezsign/tutorials/updating/&#34;&gt;Updating&lt;/a&gt;; if it is already compatible, continue with the version and USB diagnostics.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;dal-troubleshooting&#34;&gt;DAL Troubleshooting&lt;/h2&gt;
 &lt;p&gt;The Data Availability Layer (DAL) accounts for ~10% of baking rewards. If your DAL isn&amp;rsquo;t working properly, you&amp;rsquo;re missing out on income.&lt;/p&gt;
@@ -2657,9 +2655,8 @@ Use:&lt;br&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;curl http://127.0.0.1:8732/version
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;curl http://127.0.0.1:8732/chains/main/blocks/head/header
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/blockquote&gt;
-&lt;p&gt;After DAL is operational again, check your baker externally at:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;https://tezos.systems/YOUR_TEZOS_DOMAIN_OR_ADDRESS
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;For the focused DAL page, see &lt;a href=&#34;/tezbake/tutorials/baking-with-dal/&#34;&gt;Baking with DAL&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;After recovery, &lt;a href=&#34;/getting-started/baker-signal/#check-attestation-and-dal&#34;&gt;open Baker Signal on Tezos.Systems&lt;/a&gt; and watch the DAL card as new slots become eligible. The attested count shows whether the network is seeing your baker’s DAL attestations.&lt;/p&gt;
+&lt;p&gt;For the focused DAL page, see &lt;a href=&#34;/tezbake/tutorials/baking-with-dal/&#34;&gt;Baking with DAL&lt;/a&gt;.&lt;/p&gt;
 &lt;h3 id=&#34;missing-tz4-consensus-or-companion-alias&#34;&gt;Missing tz4 Consensus or Companion Alias&lt;/h3&gt;
 &lt;p&gt;&lt;strong&gt;Symptoms:&lt;/strong&gt; The baker log says a tz4 consensus key &amp;ldquo;has not been provided to the baker&amp;rdquo; and warns that the baker can only issue attestations without DAL content.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Root cause:&lt;/strong&gt; The keys may exist and be unlocked in TezSign, but one of the required aliases is not being loaded by the baker. This is different from a locked TezSign key.&lt;/p&gt;
@@ -2841,6 +2838,7 @@ Use:&lt;br&gt;
 &lt;p&gt;&lt;strong&gt;ℹ️ INFO:&lt;/strong&gt; TezBake runs on Linux and macOS (Ubuntu 22.04+, Debian 12+, or macOS with Apple Silicon / Intel). Linux is recommended for production bakers, but macOS is fully supported.&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;hr&gt;
+&lt;p&gt;For a planned mainnet migration, &lt;a href=&#34;/getting-started/baker-signal/#plan-maintenance&#34;&gt;check the maintenance gap on Tezos.Systems&lt;/a&gt; before scheduling the switch from Kiln.&lt;/p&gt;
 &lt;h2 id=&#34;prerequisites&#34;&gt;Prerequisites&lt;/h2&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Linux or macOS machine&lt;/strong&gt; — Ubuntu 22.04+, Debian 12+, or macOS (dedicated hardware recommended for production)&lt;/li&gt;
@@ -3000,7 +2998,7 @@ Use:&lt;br&gt;
 &lt;li&gt;&lt;input disabled=&#34;&#34; type=&#34;checkbox&#34;&gt; &lt;code&gt;tezbake info --dal&lt;/code&gt; shows DAL node &lt;strong&gt;running&lt;/strong&gt;&lt;/li&gt;
 &lt;li&gt;&lt;input disabled=&#34;&#34; type=&#34;checkbox&#34;&gt; Baker is producing attestations (check logs or &lt;a href=&#34;https://tzkt.io&#34;&gt;TzKT&lt;/a&gt;)&lt;/li&gt;
 &lt;li&gt;&lt;input disabled=&#34;&#34; type=&#34;checkbox&#34;&gt; No missed slots in the first few cycles after migration&lt;/li&gt;
-&lt;li&gt;&lt;input disabled=&#34;&#34; type=&#34;checkbox&#34;&gt; Your baker appears active on &lt;a href=&#34;https://tezos.systems&#34;&gt;tezos.systems&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;input disabled=&#34;&#34; type=&#34;checkbox&#34;&gt; &lt;a href=&#34;/getting-started/baker-signal/#check-attestation-and-dal&#34;&gt;Baker Signal on Tezos.Systems&lt;/a&gt; shows fresh attestations after the switch. Check DAL participation as new slots become eligible.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;troubleshooting&#34;&gt;Troubleshooting&lt;/h2&gt;

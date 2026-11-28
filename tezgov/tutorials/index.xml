@@ -421,6 +421,7 @@
 &lt;li&gt;Ensure your baking infrastructure is running properly before reactivating&lt;/li&gt;
 &lt;li&gt;Check &lt;code&gt;tezbake info&lt;/code&gt; to verify your node is synced and baker is operational&lt;/li&gt;
 &lt;/ul&gt;
+&lt;p&gt;Once rights resume, &lt;a href=&#34;/getting-started/baker-signal/#check-attestation-and-dal&#34;&gt;check your baker’s consensus and DAL participation on Tezos.Systems&lt;/a&gt;.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;troubleshooting&#34;&gt;Troubleshooting&lt;/h2&gt;
 &lt;h3 id=&#34;transaction-not-trusted-error&#34;&gt;&amp;ldquo;Transaction Not Trusted&amp;rdquo; Error&lt;/h3&gt;
