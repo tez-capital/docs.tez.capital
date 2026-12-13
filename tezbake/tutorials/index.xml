@@ -3123,5 +3123,99 @@ Use:&lt;br&gt;
       </description>
     </item>
     
+    <item>
+      <title>Tezbake: Back Up and Restore a TezBake Setup</title>
+      <link>/tezbake/tutorials/backup-and-restore/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>/tezbake/tutorials/backup-and-restore/</guid>
+      <description>
+        
+        
+        &lt;p&gt;Use TezBake&amp;rsquo;s &lt;code&gt;pack&lt;/code&gt; and &lt;code&gt;unpack&lt;/code&gt; commands to move a TezBake setup to a new machine or recover it after reinstalling. This guide covers a full archive and a cross-machine restore.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;🚨 CRITICAL: Keep Only One Active Instance&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;A full archive can contain signer keys. Before restoring it, stop and remove every other instance of the archived apps. Running two bakers with the same keys can cause double baking and slashing. Keep the archive outside the TezBake installation directory so removing an instance does not remove the archive.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;⚠️ WARNING: Protect the Archive&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;A full archive may contain private key material and node data. Store it somewhere persistent and restrict access to it. Do not put it in a public repository or share it in chat.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&#34;before-you-begin&#34;&gt;Before You Begin&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Install the same TezBake version on the source and target machines. Confirm it with &lt;code&gt;tezbake version&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Choose a persistent destination with enough free space for the archive. Avoid &lt;code&gt;/tmp&lt;/code&gt;, which may be cleared on reboot.&lt;/li&gt;
+&lt;li&gt;Have SSH access ready if you need to transfer the archive to another machine.&lt;/li&gt;
+&lt;li&gt;Use a testnet and a disposable test wallet while validating a restore workflow. This guide&amp;rsquo;s test used Bakingnet.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;create-a-full-archive&#34;&gt;Create a Full Archive&lt;/h2&gt;
+&lt;p&gt;Run the pack command on the source machine. Replace the example archive path if needed:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo tezbake pack &lt;span style=&#34;color:#4e9a06&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4e9a06&#34;&gt;&lt;/span&gt;  --mode full &lt;span style=&#34;color:#4e9a06&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4e9a06&#34;&gt;&lt;/span&gt;  --output &lt;span style=&#34;color:#4e9a06&#34;&gt;&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#000&#34;&gt;$HOME&lt;/span&gt;&lt;span style=&#34;color:#4e9a06&#34;&gt;/tezbake-full.zip&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;TezBake stops and restarts the running apps while packing them. The archive is created with elevated permissions; make it readable only by your user so you can transfer it without making it public:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo chown &lt;span style=&#34;color:#4e9a06&#34;&gt;&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#204a87;font-weight:bold&#34;&gt;$(&lt;/span&gt;id -un&lt;span style=&#34;color:#204a87;font-weight:bold&#34;&gt;)&lt;/span&gt;&lt;span style=&#34;color:#4e9a06&#34;&gt;:&lt;/span&gt;&lt;span style=&#34;color:#204a87;font-weight:bold&#34;&gt;$(&lt;/span&gt;id -gn&lt;span style=&#34;color:#204a87;font-weight:bold&#34;&gt;)&lt;/span&gt;&lt;span style=&#34;color:#4e9a06&#34;&gt;&amp;#34;&lt;/span&gt; &lt;span style=&#34;color:#4e9a06&#34;&gt;&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#000&#34;&gt;$HOME&lt;/span&gt;&lt;span style=&#34;color:#4e9a06&#34;&gt;/tezbake-full.zip&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;chmod &lt;span style=&#34;color:#0000cf;font-weight:bold&#34;&gt;600&lt;/span&gt; &lt;span style=&#34;color:#4e9a06&#34;&gt;&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#000&#34;&gt;$HOME&lt;/span&gt;&lt;span style=&#34;color:#4e9a06&#34;&gt;/tezbake-full.zip&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sha256sum &lt;span style=&#34;color:#4e9a06&#34;&gt;&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#000&#34;&gt;$HOME&lt;/span&gt;&lt;span style=&#34;color:#4e9a06&#34;&gt;/tezbake-full.zip&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Save the SHA-256 value for comparison after transfer.&lt;/p&gt;
+&lt;h2 id=&#34;prepare-the-target&#34;&gt;Prepare the Target&lt;/h2&gt;
+&lt;p&gt;Install the same TezBake version on the target, then run &lt;code&gt;setup&lt;/code&gt; for the same network and apps included in the archive. For a Bakingnet setup with DAL:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo tezbake setup &lt;span style=&#34;color:#4e9a06&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4e9a06&#34;&gt;&lt;/span&gt;  --with-dal &lt;span style=&#34;color:#4e9a06&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4e9a06&#34;&gt;&lt;/span&gt;  --node-configuration&lt;span style=&#34;color:#ce5c00;font-weight:bold&#34;&gt;=&lt;/span&gt;https://configs.tez.capital/bakingnet.json
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Every app in the archive must already be installed on the target. &lt;code&gt;unpack&lt;/code&gt; overlays archived data and configuration onto that setup while keeping the target&amp;rsquo;s app identity and wiring. For a full archive that includes node data, do not bootstrap the target node before restoring.&lt;/p&gt;
+&lt;h2 id=&#34;transfer-and-verify-the-archive&#34;&gt;Transfer and Verify the Archive&lt;/h2&gt;
+&lt;p&gt;Copy the archive to the target, using your SSH host and username:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;scp &lt;span style=&#34;color:#4e9a06&#34;&gt;&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#000&#34;&gt;$HOME&lt;/span&gt;&lt;span style=&#34;color:#4e9a06&#34;&gt;/tezbake-full.zip&amp;#34;&lt;/span&gt; &amp;lt;user&amp;gt;@&amp;lt;target-host&amp;gt;:/home/&amp;lt;user&amp;gt;/
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;On the target, compare its checksum with the value saved on the source:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sha256sum /home/&amp;lt;user&amp;gt;/tezbake-full.zip
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Continue only when the values match.&lt;/p&gt;
+&lt;h2 id=&#34;stop-other-instances-and-restore&#34;&gt;Stop Other Instances and Restore&lt;/h2&gt;
+&lt;p&gt;Before unpacking, stop and remove every other instance of the apps contained in the archive. For example, on the source machine:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo tezbake stop
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo tezbake remove --all
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;The removal prompts are intentional. Keep the archive in its persistent location outside the TezBake installation. Do not use &lt;code&gt;unpack --confirm&lt;/code&gt; to bypass the safeguard unless you have already verified that every other instance is stopped and removed.&lt;/p&gt;
+&lt;p&gt;On the target, restore the archive:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo tezbake unpack &lt;span style=&#34;color:#4e9a06&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4e9a06&#34;&gt;&lt;/span&gt;  --source /home/&amp;lt;user&amp;gt;/tezbake-full.zip
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;code&gt;unpack&lt;/code&gt; stops apps that are running during restoration and starts them again if the restore succeeds. Apps that were already stopped remain stopped. If needed, start them with:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo tezbake start
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;verify-the-restore&#34;&gt;Verify the Restore&lt;/h2&gt;
+&lt;p&gt;Check the setup with:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo tezbake info
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Verify that:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;The node reports the expected network and has the archived chain state. It may need time to catch up to the current chain head.&lt;/li&gt;
+&lt;li&gt;The signer shows the expected wallet aliases and public addresses from the source.&lt;/li&gt;
+&lt;li&gt;The services are started if you expect them to be running.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;An error for a baker with no configured baker key, or a DAL health warning when no attester profile is configured, does not by itself mean the archive failed to restore. Check the restored data and wallet identity for this test; do not register or activate a disposable wallet just to clear a status warning.&lt;/p&gt;
+&lt;h2 id=&#34;test-a-cross-machine-round-trip&#34;&gt;Test a Cross-Machine Round Trip&lt;/h2&gt;
+&lt;p&gt;To verify both directions, restore the local archive on the target, then create a new full archive on the target and restore that archive on the original machine. Before each restore, set up the target with the same TezBake version, network, and apps, and stop and remove the other copy as described above.&lt;/p&gt;
+&lt;p&gt;For example, after the first restore succeeds on the target:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Pack a new full archive on the target with &lt;code&gt;tezbake pack --mode full&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Transfer it back and verify the checksum.&lt;/li&gt;
+&lt;li&gt;Stop and remove the target&amp;rsquo;s TezBake apps.&lt;/li&gt;
+&lt;li&gt;Set up the original machine with the same TezBake version, network, and apps.&lt;/li&gt;
+&lt;li&gt;Unpack the target-created archive on the original machine and verify it with &lt;code&gt;tezbake info&lt;/code&gt;.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&#34;validation-record&#34;&gt;Validation Record&lt;/h2&gt;
+&lt;p&gt;This procedure was exercised in December 2026 with TezBake &lt;code&gt;0.24.0-alpha&lt;/code&gt; on Bakingnet. The source was a local Linux host and the target was an Ubuntu Server 24.04.5 VM running under QEMU/KVM. The test used a full archive containing three apps (node, signer, and DAL); the archive was about 1.9 GB and its SHA-256 matched after transfer in both directions. The &lt;code&gt;backup-test&lt;/code&gt; wallet identity was present after restoration, and the user confirmed the local-to-VM-to-local round trip completed.&lt;/p&gt;
+&lt;p&gt;The test wallet was a disposable soft wallet and was not configured as a baker key. This validates restoring the archived data and wallet identity; it does not validate active baking or DAL attestation.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;related-guides&#34;&gt;Related Guides&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#34;/tezbake/tutorials/bootstrap-node/&#34;&gt;Bootstrap Node&lt;/a&gt; - Bootstrap a node from a snapshot&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;/tezbake/tutorials/failover-procedure/&#34;&gt;Failover Procedure&lt;/a&gt; - Safely switch to a backup baker&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;/tezbake/tutorials/monitoring-logs-and-status/&#34;&gt;Monitoring Logs and Status&lt;/a&gt; - Check TezBake service status&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;p&gt;Any questions/comments/concerns? Please contact the Tez Capital team on
+&lt;a href=&#34;https://discord.gg/cVGMA4MaNM&#34;&gt;Discord&lt;/a&gt; or &lt;a href=&#34;https://t.me/tezcapital&#34;&gt;Telegram&lt;/a&gt;&lt;/p&gt;
+
+      </description>
+    </item>
+    
   </channel>
 </rss>
