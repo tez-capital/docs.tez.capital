@@ -29,7 +29,7 @@
 <meta itemprop="name" content="Back Up and Restore a TezBake Setup">
 <meta itemprop="description" content="Create a full TezBake archive and restore it on the same or another machine">
 
-<meta itemprop="wordCount" content="902">
+<meta itemprop="wordCount" content="790">
 <meta itemprop="keywords" content="" /><meta name="twitter:card" content="summary"/>
 <meta name="twitter:title" content="Back Up and Restore a TezBake Setup"/>
 <meta name="twitter:description" content="Create a full TezBake archive and restore it on the same or another machine"/>
@@ -443,7 +443,6 @@
     <li><a href="#stop-other-instances-and-restore">Stop Other Instances and Restore</a></li>
     <li><a href="#verify-the-restore">Verify the Restore</a></li>
     <li><a href="#test-a-cross-machine-round-trip">Test a Cross-Machine Round Trip</a></li>
-    <li><a href="#validation-record">Validation Record</a></li>
     <li><a href="#related-guides">Related Guides</a></li>
   </ul>
 </nav>
@@ -574,9 +573,6 @@
 <li>Set up the original machine with the same TezBake version, network, and apps.</li>
 <li>Unpack the target-created archive on the original machine and verify it with <code>tezbake info</code>.</li>
 </ol>
-<h2 id="validation-record">Validation Record</h2>
-<p>This procedure was exercised in December 2026 with TezBake <code>0.24.0-alpha</code> on Bakingnet. The source was a local Linux host and the target was an Ubuntu Server 24.04.5 VM running under QEMU/KVM. The test used a full archive containing three apps (node, signer, and DAL); the archive was about 1.9 GB and its SHA-256 matched after transfer in both directions. The <code>backup-test</code> wallet identity was present after restoration, and the user confirmed the local-to-VM-to-local round trip completed.</p>
-<p>The test wallet was a disposable soft wallet and was not configured as a baker key. This validates restoring the archived data and wallet identity; it does not validate active baking or DAL attestation.</p>
 <hr>
 <h2 id="related-guides">Related Guides</h2>
 <ul>
